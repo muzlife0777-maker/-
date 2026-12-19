@@ -1,671 +1,1500 @@
-<!-- ... existing code ... -->
-    <section id="welcome-screen" class="fixed inset-0 z-[120] flex items-center justify-center p-6 bg-[#05020a]/88 backdrop-blur-xl">
-      <div class="relative w-80 flex flex-col items-center justify-center gap-6">
-        <div class="relative w-64 h-64 flex items-center justify-center">
-          <div class="absolute -inset-6 rounded-full bg-[#ff2e7e]/20 blur-3xl pointer-events-none"></div>
-          <div class="absolute -inset-4 rounded-full bg-[#8b5cf6]/25 blur-3xl pointer-events-none"></div>
-          <div class="absolute -inset-2 rounded-full bg-[#fbbf24]/15 blur-2xl pointer-events-none"></div>
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Оракул 2027 — Новогодние Предсказания</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Google Fonts: Inter & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-          <!-- Orbiting neon glass ring -->
-          <div class="orbit-ring absolute inset-2 rounded-full border border-[#fde68a]/40 pointer-events-none">
-            <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#fbbf24] shadow-[0_0_16px_#fbbf24]"></span>
-            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#ff2e7e] shadow-[0_0_16px_#ff2e7e]"></span>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Manrope', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#05050A',
+            champagne: '#F5D08A',
+            gold: '#D4AF37',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-hover: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+      --champagne: #F5D08A;
+      --sapphire: #2E5BFF;
+      --plum: #6B21A8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #05050A;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Ambient breathing auras */
+    .aura-container {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 0%, #0D1021 0%, #05050A 65%);
+    }
+
+    .aura {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      will-change: transform, opacity;
+      animation: breathe 14s ease-in-out infinite alternate;
+    }
+
+    .aura-1 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(46, 91, 255, 0.55) 0%, rgba(15, 23, 42, 0) 70%);
+      top: -80px;
+      left: -60px;
+      animation-duration: 16s;
+    }
+
+    .aura-2 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(126, 34, 206, 0.48) 0%, rgba(15, 23, 42, 0) 70%);
+      top: 30%;
+      right: -100px;
+      animation-duration: 19s;
+      animation-delay: -5s;
+    }
+
+    .aura-3 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(245, 208, 138, 0.28) 0%, rgba(15, 23, 42, 0) 70%);
+      bottom: -40px;
+      left: 10%;
+      animation-duration: 13s;
+      animation-delay: -2s;
+    }
+
+    @keyframes breathe {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+      50% { transform: translate(18px, -22px) scale(1.14); opacity: 0.58; }
+      100% { transform: translate(-15px, 16px) scale(0.95); opacity: 0.4; }
+    }
+
+    .reduce-motion .aura {
+      animation: none !important;
+    }
+
+    /* Fullscreen Canvases */
+    #snowCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snowCanvas { z-index: 1; }
+    #confettiCanvas { z-index: 60; }
+
+    /* Mobile App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 104px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        margin: 16px 0;
+        min-height: calc(100dvh - 32px);
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        background: rgba(8, 8, 16, 0.38);
+        backdrop-filter: blur(18px);
+      }
+    }
+
+    /* Liquid Glass Card */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 28px;
+      box-shadow:
+        0 18px 40px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-ios), border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.09), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: all 0.28s var(--ease-ios);
+    }
+
+    .glass-pill.active {
+      background: linear-gradient(135deg, rgba(245, 208, 138, 0.24) 0%, rgba(255, 255, 255, 0.1) 100%);
+      border-color: rgba(245, 208, 138, 0.55);
+      color: #FFF4D6;
+      box-shadow: 0 6px 20px rgba(245, 208, 138, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .glass-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s var(--ease-ios), box-shadow 0.25s ease, opacity 0.2s ease;
+    }
+
+    .glass-btn:active {
+      transform: scale(0.95);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF7E0 0%, #F5D08A 48%, #D49B35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle Garland Accents */
+    .garland {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 14px;
+      height: 10px;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+    .bulb {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #F5D08A;
+      box-shadow: 0 0 8px 2px rgba(245, 208, 138, 0.7);
+      animation: twinkle 3.2s infinite ease-in-out;
+    }
+    .bulb:nth-child(2n) { background: #A5B4FC; box-shadow: 0 0 8px 2px rgba(165, 180, 252, 0.7); animation-delay: 0.8s; }
+    .bulb:nth-child(3n) { background: #FBCFE8; box-shadow: 0 0 8px 2px rgba(251, 207, 232, 0.65); animation-delay: 1.5s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Crystal Ball */
+    .orb-stage {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      touch-action: none;
+    }
+
+    .orb-progress-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .orb-halo {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(245, 208, 138, 0.18) 45%, transparent 72%);
+      filter: blur(22px);
+      transition: transform 0.3s var(--ease-ios), opacity 0.3s ease;
+    }
+
+    .orb-sphere {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      cursor: pointer;
+      background: radial-gradient(circle at 35% 28%, rgba(255,255,255,0.45) 0%, rgba(167,139,250,0.22) 26%, rgba(30,27,75,0.75) 68%, rgba(5,5,10,0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 0 35px rgba(139, 92, 246, 0.45),
+        inset 0 12px 24px rgba(255, 255, 255, 0.32),
+        inset 0 -16px 32px rgba(245, 208, 138, 0.2);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-ios), box-shadow 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orb-stage.holding .orb-sphere {
+      transform: scale(0.95);
+      box-shadow:
+        0 0 70px rgba(245, 208, 138, 0.5),
+        0 0 110px rgba(139, 92, 246, 0.6),
+        inset 0 0 48px rgba(245, 208, 138, 0.55),
+        inset 0 12px 24px rgba(255, 255, 255, 0.5);
+    }
+
+    .orb-stage.holding .orb-halo {
+      transform: scale(1.28);
+      opacity: 0.95;
+    }
+
+    .orb-nebula {
+      position: absolute;
+      width: 170%;
+      height: 170%;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(167, 139, 250, 0.8), transparent 45%),
+        radial-gradient(circle at 70% 60%, rgba(245, 208, 138, 0.65), transparent 42%),
+        radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.55), transparent 45%);
+      filter: blur(18px);
+      animation: swirl 9s linear infinite;
+      opacity: 0.82;
+    }
+
+    .orb-nebula-2 {
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background:
+        radial-gradient(circle at 60% 35%, rgba(244, 114, 182, 0.5), transparent 40%),
+        radial-gradient(circle at 35% 70%, rgba(99, 102, 241, 0.75), transparent 45%);
+      filter: blur(22px);
+      animation: swirlReverse 13s linear infinite;
+      mix-blend-mode: screen;
+    }
+
+    .orb-gloss {
+      position: absolute;
+      top: 10%;
+      left: 16%;
+      width: 56%;
+      height: 28%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(-22deg);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .orb-gloss-bottom {
+      position: absolute;
+      bottom: 8%;
+      right: 16%;
+      width: 44%;
+      height: 16%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 208, 138, 0.45) 0%, transparent 75%);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    @keyframes swirl {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes swirlReverse {
+      0% { transform: rotate(360deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1.05); }
+    }
+
+    .orb-pedestal {
+      width: 112px;
+      height: 18px;
+      margin: -10px auto 0;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(245, 208, 138, 0.42) 0%, rgba(15, 23, 42, 0.8) 55%, transparent 78%);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      filter: blur(0.4px);
+    }
+
+    /* Tab Panels Transition */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.38s var(--ease-ios), transform 0.38s var(--ease-ios);
+    }
+    .tab-panel.active {
+      display: block;
+      animation: tabIn 0.42s var(--ease-ios) forwards;
+    }
+    @keyframes tabIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Floating Bottom Tab Bar */
+    .floating-nav {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 10px) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 408px;
+      z-index: 40;
+      padding: 6px;
+      border-radius: 30px;
+      background: rgba(16, 16, 28, 0.62);
+      backdrop-filter: blur(30px) saturate(200%);
+      -webkit-backdrop-filter: blur(30px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      height: calc(100% - 12px);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(245, 208, 138, 0.14) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(0, 0, 0, 0.28);
+      transition: transform 0.42s var(--ease-ios);
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 9px 4px;
+      border-radius: 22px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 11px;
+      font-weight: 500;
+      transition: color 0.25s ease, transform 0.2s var(--ease-ios);
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: #FFF4D6;
+    }
+    .nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* 3D Tarot Cards */
+    .tarot-perspective {
+      perspective: 1000px;
+    }
+    .tarot-card-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3.1;
+      transform-style: preserve-3d;
+      transition: transform 0.78s var(--ease-ios);
+      cursor: pointer;
+    }
+    .tarot-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .tarot-card-inner.shuffling {
+      animation: shuffleCard 0.55s var(--ease-ios);
+    }
+    @keyframes shuffleCard {
+      0% { transform: translateY(0) scale(1) rotateZ(0deg); }
+      40% { transform: translateY(-18px) scale(0.92) rotateZ(-4deg); opacity: 0.6; }
+      100% { transform: translateY(0) scale(1) rotateZ(0deg); opacity: 1; }
+    }
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 208, 138, 0.35);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .tarot-back {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(245, 208, 138, 0.18), transparent 60%),
+        linear-gradient(155deg, rgba(30, 27, 75, 0.92) 0%, rgba(12, 10, 24, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .tarot-front {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 20%, rgba(245, 208, 138, 0.25), transparent 65%),
+        linear-gradient(160deg, rgba(46, 36, 94, 0.95) 0%, rgba(14, 14, 28, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    /* Cookie / Ornament crack animation */
+    .cookie-orb {
+      transition: transform 0.35s var(--ease-ios), opacity 0.3s ease;
+      cursor: pointer;
+    }
+    .cookie-orb:active {
+      transform: scale(0.92) rotate(-4deg);
+    }
+    .cookie-orb.cracked {
+      animation: popCrack 0.5s var(--ease-ios);
+    }
+    @keyframes popCrack {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16) rotate(6deg); }
+      70% { transform: scale(0.95) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    /* iOS Bottom Glass Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 2, 8, 0.62);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .glass-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 104%);
+      width: 100%;
+      max-width: 440px;
+      z-index: 80;
+      padding: 14px 20px calc(env(safe-area-inset-bottom, 16px) + 24px);
+      border-radius: 32px 32px 0 0;
+      background: linear-gradient(180deg, rgba(28, 26, 46, 0.92) 0%, rgba(10, 10, 20, 0.96) 100%);
+      backdrop-filter: blur(36px) saturate(200%);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7);
+      transition: transform 0.44s var(--ease-ios);
+    }
+    .glass-sheet.open {
+      transform: translate(-50%, 0);
+    }
+
+    /* iOS Toggle Switch */
+    .ios-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.28s var(--ease-ios);
+      cursor: pointer;
+    }
+    .ios-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      transition: transform 0.3s var(--ease-ios);
+    }
+    .ios-switch.on {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5D08A 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .ios-switch.on::after {
+      transform: translateX(20px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 12px) + 14px);
+      left: 50%;
+      transform: translate(-50%, -80px);
+      z-index: 100;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(22, 22, 36, 0.88);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(245, 208, 138, 0.38);
+      color: #FFF7E0;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      transition: transform 0.4s var(--ease-ios), opacity 0.3s ease;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Custom horizontal scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background Auras -->
+  <div class="aura-container">
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+  </div>
+
+  <!-- Interactive Snow Canvas -->
+  <canvas id="snowCanvas"></canvas>
+  <!-- Gold Confetti / Sparkle Burst Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">✨ Сохранено в дневник</div>
+
+  <!-- Main App Shell -->
+  <main class="app-shell">
+    <!-- Subtle New Year Garland Accent -->
+    <div class="garland" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between mb-4 mt-1 px-1">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-lg">🔮</span>
+          <h1 class="font-display font-bold text-lg tracking-tight text-white">Оракул <span class="gold-gradient-text">2027</span></h1>
+        </div>
+        <p class="text-[11px] text-white/55 font-medium tracking-wide">Новогодние предсказания</p>
+      </div>
+      <div class="glass-pill rounded-full px-3 py-1.5 flex items-center gap-1.5">
+        <span class="text-xs">✨</span>
+        <span id="headerEnergy" class="text-xs font-semibold text-champagne">0</span>
+      </div>
+    </header>
+
+    <!-- ================= TAB 1: ШАР ================= -->
+    <section id="tab-orb" class="tab-panel active">
+      <!-- Countdown Timer -->
+      <div class="glass-card p-3.5 mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase tracking-widest text-white/60 font-medium">До Нового 2027 года</span>
+          <span class="text-[11px] text-champagne/90 font-medium flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> Магия близко
+          </span>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.07] py-2">
+            <div id="cd-days" class="font-display font-bold text-xl text-white tabular-nums">00</div>
+            <div class="text-[10px] text-white/50 mt-0.5">дней</div>
           </div>
-
-          <!-- Inner liquid-glass emblem -->
-          <div class="w-36 h-36 rounded-[42px] liquid-glass-hot flex items-center justify-center text-6xl float-splash relative">
-            🎄
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.07] py-2">
+            <div id="cd-hours" class="font-display font-bold text-xl text-white tabular-nums">00</div>
+            <div class="text-[10px] text-white/50 mt-0.5">часов</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.07] py-2">
+            <div id="cd-mins" class="font-display font-bold text-xl text-white tabular-nums">00</div>
+            <div class="text-[10px] text-white/50 mt-0.5">минут</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.07] py-2">
+            <div id="cd-secs" class="font-display font-bold text-xl gold-gradient-text tabular-nums">00</div>
+            <div class="text-[10px] text-white/50 mt-0.5">секунд</div>
           </div>
         </div>
+      </div>
 
-        <!-- Festive New Year 2027 greeting -->
-        <div class="text-center flex flex-col gap-1.5">
-          <div class="text-[11px] font-black uppercase tracking-[0.26em] text-[#fbbf24]">С Новым 2027 годом!</div>
-          <div class="text-2xl font-black text-white tracking-tight">АУРА & БЛЁСТКИ</div>
-          <div class="text-xs text-[#f5d0fe]/90">Сияй ярче гирлянд и забирай свои искры</div>
-        </div>
+      <!-- Category / Mood Selector -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3 -mx-1 px-1" id="categoryBar">
+        <button class="glass-pill active rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap" data-cat="surprise">✨ Сюрприз</button>
+        <button class="glass-pill rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap" data-cat="love">💫 Любовь</button>
+        <button class="glass-pill rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap" data-cat="career">💎 Карьера</button>
+        <button class="glass-pill rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap" data-cat="travel">✈️ Путешествия</button>
+        <button class="glass-pill rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap" data-cat="harmony">🕊️ Гармония</button>
+      </div>
 
-        <!-- Glassmorphic enter button -->
-        <button onclick="enterAura()" aria-label="Войти" class="px-6 h-14 rounded-full neon-btn flex items-center justify-center gap-2 text-white font-black text-sm border border-white/35">
-          <span>Войти</span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14" />
-            <path d="m13 6 6 6-6 6" />
+      <!-- Interactive Crystal Ball -->
+      <div class="py-3 text-center">
+        <div id="orbStage" class="orb-stage">
+          <div class="orb-halo"></div>
+          <svg class="orb-progress-ring" viewBox="0 0 244 244">
+            <circle cx="122" cy="122" r="110" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3" />
+            <circle id="orbProgressCircle" cx="122" cy="122" r="110" fill="none" stroke="url(#goldRing)" stroke-width="3.5" stroke-linecap="round"
+              stroke-dasharray="691.15" stroke-dashoffset="691.15" />
+            <defs>
+              <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A78BFA" />
+                <stop offset="50%" stop-color="#F5D08A" />
+                <stop offset="100%" stop-color="#FFF7E0" />
+              </linearGradient>
+            </defs>
           </svg>
+          <div id="orbSphere" class="orb-sphere" role="button" aria-label="Получить предсказание">
+            <div class="orb-nebula"></div>
+            <div class="orb-nebula-2"></div>
+            <div class="relative z-10 flex flex-col items-center px-4">
+              <span id="orbIcon" class="text-4xl mb-1 drop-shadow-[0_0_16px_rgba(245,208,138,0.8)]">🔮</span>
+              <span id="orbHint" class="text-[11px] font-medium text-white/90 tracking-wide">Коснись или удерживай</span>
+            </div>
+            <div class="orb-gloss"></div>
+            <div class="orb-gloss-bottom"></div>
+          </div>
+        </div>
+        <div class="orb-pedestal"></div>
+        <p class="text-[12px] text-white/50 mt-3">Удерживайте шар для ритуала или просто нажмите</p>
+      </div>
+
+      <!-- Prediction Result Card -->
+      <div id="predictionResult" class="glass-card p-5 mt-4 hidden">
+        <div class="flex items-center justify-between mb-3">
+          <span id="predCategoryBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-300/15 text-champagne border border-amber-300/25">Сюрприз года</span>
+          <span class="text-[11px] text-white/45">2027</span>
+        </div>
+        <p id="predText" class="text-[15px] leading-relaxed text-white/95 font-normal mb-4"></p>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3">
+            <div class="text-[10px] uppercase tracking-wider text-white/45 mb-1">Числа удачи</div>
+            <div id="predNumbers" class="font-display font-semibold text-sm text-champagne tracking-wider">7 • 14 • 27</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3">
+            <div class="text-[10px] uppercase tracking-wider text-white/45 mb-1">Счастливый цвет</div>
+            <div class="flex items-center gap-2">
+              <span id="predColorDot" class="w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(245,208,138,0.8)]"></span>
+              <span id="predColorName" class="font-medium text-xs text-white/90">Шампань</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="savePredBtn" class="glass-btn rounded-2xl py-3 px-3 text-xs font-semibold bg-gradient-to-r from-amber-200/25 to-amber-400/20 border border-amber-200/40 text-amber-100 flex items-center justify-center gap-1.5">
+            <span>📖</span> В дневник
+          </button>
+          <button id="sharePredBtn" class="glass-btn rounded-2xl py-3 px-3 text-xs font-semibold bg-white/[0.08] border border-white/15 text-white/90 flex items-center justify-center gap-1.5">
+            <span>✈️</span> Поделиться
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: ТАРО ================= -->
+    <section id="tab-tarot" class="tab-panel">
+      <div class="glass-card p-4 mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-base text-white">Новогодний расклад</h2>
+          <p class="text-xs text-white/55 mt-0.5">Нажмите на карту, чтобы открыть послание</p>
+        </div>
+        <button id="shuffleTarotBtn" class="glass-btn glass-pill rounded-full px-3.5 py-2 text-xs font-medium text-champagne flex items-center gap-1.5">
+          <span>🔀</span> Тасовать
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 mb-4" id="tarotGrid">
+        <!-- Cards generated by JS -->
+      </div>
+
+      <div class="glass-card p-4 text-center">
+        <p class="text-xs text-white/65 leading-relaxed">
+          Три аркана раскрывают ваш вектор перехода: что отпустить из <span class="text-white font-medium">2026</span>, какая сила пробудится внутри и какой главный подарок готовит <span class="text-champagne font-medium">2027</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: ПЕЧЕНЬКИ ================= -->
+    <section id="tab-cookies" class="tab-panel">
+      <div class="glass-card p-4 mb-4">
+        <h2 class="font-display font-bold text-base text-white">Волшебная коллекция</h2>
+        <p class="text-xs text-white/55 mt-0.5">Коснитесь стеклянной игрушки, чтобы раскрыть знак</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-5" id="cookieGrid">
+        <!-- Cookies rendered by JS -->
+      </div>
+
+      <!-- 2027 Vibe Generator -->
+      <div class="glass-card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-display font-bold text-sm text-white">Твой вайб на 2027</h3>
+            <p class="text-[11px] text-white/50">Сгенерируй эстетику нового года</p>
+          </div>
+          <span class="text-xl">🎧</span>
+        </div>
+
+        <div class="space-y-2.5 mb-4">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 flex items-center justify-between">
+            <span class="text-xs text-white/55">Настроение</span>
+            <span id="vibeMood" class="text-xs font-semibold text-champagne">Бархатный джаз у камина</span>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 flex items-center justify-between">
+            <span class="text-xs text-white/55">Место силы</span>
+            <span id="vibePlace" class="text-xs font-semibold text-white">Альпийское шале</span>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 flex items-center justify-between">
+            <span class="text-xs text-white/55">Символ года</span>
+            <span id="vibeSymbol" class="text-xs font-semibold text-indigo-200">Золотой ключ</span>
+          </div>
+        </div>
+
+        <button id="genVibeBtn" class="glass-btn w-full rounded-2xl py-3 text-xs font-semibold bg-gradient-to-r from-indigo-500/35 via-purple-500/30 to-amber-300/30 border border-white/20 text-white">
+          ✨ Пересобрать вайб 2027
         </button>
       </div>
     </section>
 
-    <!-- ================= TOP BAR ================= -->
-    <header class="sticky top-0 z-30 pt-3 pb-2 px-3 bg-gradient-to-b from-[#05020a]/92 via-[#05020a]/70 to-transparent backdrop-blur-md">
-      <div class="liquid-glass rounded-[26px] px-3.5 py-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl liquid-glass-hot flex items-center justify-center text-xl shrink-0">🎄</div>
-          <div class="min-w-0">
-            <div class="text-sm font-black tracking-tight text-white truncate">АУРА & БЛЁСТКИ</div>
-            <div id="discovery-counter" class="text-[10px] text-[#fde68a] font-semibold truncate">2027 • Открыто 0/102</div>
+    <!-- ================= TAB 4: ДНЕВНИК ================= -->
+    <section id="tab-diary" class="tab-panel">
+      <!-- Profile & Energy Card -->
+      <div class="glass-card p-5 mb-4">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-200/30 via-purple-500/30 to-indigo-500/30 border border-white/25 flex items-center justify-center text-2xl shadow-inner">
+            🌙
+          </div>
+          <div class="flex-1">
+            <div class="text-[11px] uppercase tracking-wider text-champagne font-semibold" id="userRank">Искатель чудес</div>
+            <h2 class="font-display font-bold text-base text-white" id="userName">Гость Оракула</h2>
+            <p class="text-xs text-white/55">Энергия удачи: <span id="diaryEnergy" class="text-white font-semibold">0</span></p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <div class="px-3 py-1.5 rounded-2xl bg-white/10 border border-[#fbbf24]/35 flex items-center gap-1.5">
-            <span class="text-sm">⭐</span>
-            <span id="sparks-count" class="text-sm font-black text-[#fde68a]">60</span>
-          </div>
-          <button onclick="exportBackup()" title="Экспорт бэкапа" class="w-9 h-9 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-black text-[#fde68a]">
-            💾
-          </button>
-          <button id="sound-btn" onclick="toggleSound()" class="w-9 h-9 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-sm">
-            🔊
-          </button>
+        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+          <div id="energyBar" class="h-full rounded-full bg-gradient-to-r from-indigo-400 via-purple-300 to-amber-300 transition-all duration-500" style="width: 10%;"></div>
+        </div>
+        <div class="flex justify-between text-[10px] text-white/45 mt-1.5">
+          <span>Текущий прогресс</span>
+          <span id="nextRankHint">До «Мастер света»: 5</span>
         </div>
       </div>
-    </header>
-<!-- ... existing code ... -->
-          <div id="g5-grid" class="grid grid-cols-4 gap-2"></div>
-        </div>
-      </section>
 
-      <!-- TAB 3: 2027 PLANS -->
-      <section id="tab-plans" class="tab-panel hidden flex flex-col gap-3.5">
-        <div class="liquid-glass-hot rounded-[28px] p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-[#fbbf24]">Чек-лист года</span>
-              <h2 class="text-base font-black text-white">Планы на 2027 год</h2>
-            </div>
-            <span id="plans-progress" class="px-2.5 py-1 rounded-full text-[10px] font-black bg-white/15 text-[#fde68a]">0/0</span>
+      <!-- Settings Card -->
+      <div class="glass-card p-4 mb-4 space-y-3.5">
+        <div class="text-[11px] uppercase tracking-wider text-white/45 font-semibold px-1">Атмосфера</div>
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <div class="text-sm font-medium text-white">Снегопад и искорки</div>
+            <div class="text-[11px] text-white/45">Интерактивный фон</div>
           </div>
-
-          <form onsubmit="addPlan(event)" class="flex gap-2">
-            <input id="plan-input" type="text" maxlength="120" placeholder="Например: поездка к морю, новый образ..."
-              class="flex-1 rounded-2xl bg-[#090414]/75 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder:text-[#d8b4fe]/50 focus:outline-none focus:border-[#ff80b3]" />
-            <button type="submit" class="px-4 py-2.5 rounded-2xl neon-btn text-xs font-black text-white shrink-0">+</button>
-          </form>
-
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="addPresetPlan('🥂 Новогодний уикенд с лучшими друзьями')" class="px-2.5 py-1 rounded-xl bg-white/10 text-[10px] font-bold text-[#f5d0fe]">+ Уикенд</button>
-            <button type="button" onclick="addPresetPlan('✈️ Путешествие в город с неоновыми ночами')" class="px-2.5 py-1 rounded-xl bg-white/10 text-[10px] font-bold text-[#f5d0fe]">+ Поездка</button>
-            <button type="button" onclick="addPresetPlan('💎 Апгрейд гардероба и парфюма')" class="px-2.5 py-1 rounded-xl bg-white/10 text-[10px] font-bold text-[#f5d0fe]">+ Стиль</button>
-            <button type="button" onclick="addPresetPlan('🔥 Смелое признание без лишних сомнений')" class="px-2.5 py-1 rounded-xl bg-white/10 text-[10px] font-bold text-[#f5d0fe]">+ Смелость</button>
-          </div>
+          <div id="toggleSnow" class="ios-switch on" role="switch" aria-checked="true"></div>
         </div>
-
-        <div class="liquid-glass rounded-[28px] p-3 flex gap-1.5">
-          <button onclick="setPlanFilter('all')" data-pf="all" class="pf-btn flex-1 py-2 rounded-2xl text-[11px] font-black bg-white/15 text-white">Все</button>
-          <button onclick="setPlanFilter('active')" data-pf="active" class="pf-btn flex-1 py-2 rounded-2xl text-[11px] font-bold text-[#c084fc]">В планах</button>
-          <button onclick="setPlanFilter('done')" data-pf="done" class="pf-btn flex-1 py-2 rounded-2xl text-[11px] font-bold text-[#c084fc]">Готово</button>
-        </div>
-
-        <div id="plans-list" class="flex flex-col gap-2"></div>
-      </section>
-
-      <!-- TAB 4: FULL HISTORY & BACKUP -->
-      <section id="tab-history" class="tab-panel hidden flex flex-col gap-3.5">
-        <div class="liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-[#c084fc]">Надёжное хранение</span>
-              <h2 class="text-base font-black text-white">История предсказаний</h2>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button onclick="exportBackup()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-black text-[#fde68a]">
-                Экспорт
-              </button>
-              <button onclick="openImportModal()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-black text-[#c4b5fd]">
-                Импорт
-              </button>
-            </div>
+        <div class="h-px bg-white/[0.08]"></div>
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <div class="text-sm font-medium text-white">Плавные ауры</div>
+            <div class="text-[11px] text-white/45">Дыхание фона</div>
           </div>
-
-          <div id="full-history-list" class="flex flex-col gap-2 max-h-[380px] overflow-y-auto custom-scroll"></div>
-
-          <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-            <span class="text-[10px] text-[#d8b4fe]/70">Автосохранение включено</span>
-            <button id="reset-confirm-btn" onclick="requestResetSave()" class="px-3 py-2 rounded-xl bg-rose-500/20 border border-rose-400/35 text-[11px] font-black text-rose-200">
-              Сбросить прогресс
-            </button>
-          </div>
+          <div id="toggleMotion" class="ios-switch on" role="switch" aria-checked="true"></div>
         </div>
-      </section>
-    </main>
-
-    <!-- ================= BOTTOM NAV ================= -->
-    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[406px] liquid-glass rounded-[26px] p-1.5 grid grid-cols-4 gap-1">
-      <button id="nav-oracle" onclick="switchTab('oracle')" class="py-2 rounded-2xl bg-white/15 text-white text-[11px] font-black flex flex-col items-center justify-center gap-0.5">
-        <span>🔮</span><span>Оракул</span>
-      </button>
-      <button id="nav-games" onclick="switchTab('games')" class="py-2 rounded-2xl text-[#c084fc] text-[11px] font-bold flex flex-col items-center justify-center gap-0.5">
-        <span>🎮</span><span>5 игр</span>
-      </button>
-      <button id="nav-plans" onclick="switchTab('plans')" class="py-2 rounded-2xl text-[#c084fc] text-[11px] font-bold flex flex-col items-center justify-center gap-0.5">
-        <span>🎄</span><span>2027</span>
-      </button>
-      <button id="nav-history" onclick="switchTab('history')" class="py-2 rounded-2xl text-[#c084fc] text-[11px] font-bold flex flex-col items-center justify-center gap-0.5">
-        <span>📜</span><span>Архив</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ================= IMPORT BACKUP MODAL ================= -->
-  <div id="import-modal" class="fixed inset-0 z-[160] hidden items-center justify-center p-5 bg-black/75 backdrop-blur-md">
-    <div class="liquid-glass rounded-[28px] w-full max-w-[380px] p-4 flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-black text-white">Восстановить из JSON</h3>
-        <button onclick="closeImportModal()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-black text-white">✕</button>
       </div>
-      <textarea id="import-json-input" rows="6" placeholder='Вставь сохранённый JSON {"sparks":...}'
-        class="w-full rounded-2xl bg-[#090414]/80 border border-white/15 p-3 text-[11px] text-white focus:outline-none focus:border-[#ff80b3]"></textarea>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closeImportModal()" class="py-2.5 rounded-2xl bg-white/10 text-xs font-bold text-[#e9d5ff]">Отмена</button>
-        <button onclick="applyImportBackup()" class="py-2.5 rounded-2xl neon-btn text-xs font-black text-white">Применить</button>
+
+      <!-- Saved Predictions -->
+      <div class="flex items-center justify-between px-1 mb-2.5">
+        <h3 class="font-display font-bold text-sm text-white">Сохраненные знаки</h3>
+        <button id="clearDiaryBtn" class="text-[11px] text-white/45 hover:text-rose-300 transition">Очистить</button>
+      </div>
+      <div id="diaryList" class="space-y-2.5">
+        <!-- Saved items rendered here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Glass Bottom Navigation -->
+  <nav class="floating-nav" aria-label="Навигация">
+    <div id="navIndicator" class="nav-indicator"></div>
+    <button class="nav-btn active" data-tab="orb" data-idx="0">
+      <span class="text-lg leading-none">🔮</span>
+      <span>Шар</span>
+    </button>
+    <button class="nav-btn" data-tab="tarot" data-idx="1">
+      <span class="text-lg leading-none">🃏</span>
+      <span>Таро</span>
+    </button>
+    <button class="nav-btn" data-tab="cookies" data-idx="2">
+      <span class="text-lg leading-none">🥠</span>
+      <span>Печеньки</span>
+    </button>
+    <button class="nav-btn" data-tab="diary" data-idx="3">
+      <span class="text-lg leading-none">📖</span>
+      <span>Дневник</span>
+    </button>
+  </nav>
+
+  <!-- iOS Bottom Glass Sheet (for Tarot & Cookie details) -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <div id="glassSheet" class="glass-sheet" role="dialog" aria-modal="true">
+    <div class="w-10 h-1 rounded-full bg-white/25 mx-auto mb-4"></div>
+    <div class="flex items-center gap-3 mb-3">
+      <div id="sheetIcon" class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-2xl">✨</div>
+      <div>
+        <div id="sheetSubtitle" class="text-[11px] uppercase tracking-wider text-champagne font-semibold">Аркан</div>
+        <h3 id="sheetTitle" class="font-display font-bold text-lg text-white">Звезда</h3>
       </div>
     </div>
+    <p id="sheetBody" class="text-sm leading-relaxed text-white/85 mb-5"></p>
+    <button id="closeSheetBtn" class="glass-btn w-full rounded-2xl py-3 text-sm font-semibold bg-white/10 border border-white/20 text-white">
+      Понятно
+    </button>
   </div>
 
   <script>
-    const STORAGE_KEY = 'aura_sparkles_ny2027_v3';
-    const LEGACY_KEYS = ['aura_sparkles_clean_v2', 'aura_sparkles_v1'];
-// ... existing code ...
-    const DAY_PREDICTIONS = [
-      { emoji: '💅', text: 'Сегодня твой маникюр и взгляд делают всю работу — даже без единого слова.' },
-      { emoji: '🥂', text: 'Вечером ждёт комплимент от человека, который давно смотрит дольше положенного.' },
-      { emoji: '🔥', text: 'Не отвечай «ок» на флирт: сегодня твоя дерзость конвертируется в удачу.' },
-      { emoji: '💎', text: 'Срочный апгрейд настроения: надень то, в чём ты выглядишь как главный приз.' },
-      { emoji: '✨', text: 'В чатах будет шумно, но самое интересное случится в личке после полуночи.' },
-      { emoji: '🍸', text: 'Сегодня звёзды советуют брать коктейль посложнее и парфюм погромче.' },
-      { emoji: '🧿', text: 'Завистники устанут быстрее, чем ты допьёшь утренний кофе.' },
-      { emoji: '🪩', text: 'Твой выход на танцпол сегодня — это официальное заявление о победе.' },
-      { emoji: '💌', text: 'Кто-то перечитывает вашу старую переписку и уже пишет черновик.' },
-      { emoji: '👑', text: 'Сегодня ты не просишь внимания — ты просто заходишь в комнату.' },
-      { emoji: '🍒', text: 'Сладкий поворот дня: спонтанное приглашение окажется лучшим планом.' },
-      { emoji: '⚡', text: 'Энергия бьёт через край: идеальный день для смелого «а давай».' },
-      { emoji: '🕯️', text: 'Приглуши свет, включи плейлист поглубже — вечер сам расставит акценты.' },
-      { emoji: '🕶️', text: 'Тайна сегодня идёт тебе больше, чем подробности. Держи интригу.' },
-      { emoji: '🎭', text: 'Драмы не будет, если ты выйдешь из сцены с идеальной укладкой.' },
-      { emoji: '🌹', text: 'Неожиданный знак внимания прилетит оттуда, откуда ты не ждал.' },
-      { emoji: '💫', text: 'Сегодня твоя харизма работает на турбо-режиме — береги батарейку.' },
-      { emoji: '🍾', text: 'Маленький повод отметить себя найдётся уже к обеду.' },
-      { emoji: '🖤', text: 'Тотал-блэк или бархат сегодня сработают как приворот.' },
-      { emoji: '🎯', text: 'Попадание в десятку: один точный взгляд сэкономит час разговоров.' },
-      { emoji: '🧸', text: 'Днём — нежность и плед, ночью — бархатный сарказм и азарт.' },
-      { emoji: '🌟', text: 'Сегодня даже случайный селфи-кадр выйдет обложечным.' },
-      { emoji: '🍷', text: 'Совет дня: меньше сомнений, больше вкуса к моменту.' },
-      { emoji: '🔮', text: 'Интуиция сегодня точна как швейцарские часы — доверяй ей.' },
-      { emoji: '💋', text: 'Один короткий вопрос сегодня откроет дверь, которая была прикрыта.' },
-      { emoji: '🎆', text: 'Новогоднее настроение включится внезапно — прямо посреди обычного дела.' },
-      { emoji: '🧥', text: 'Верхняя одежда сегодня решает всё: добавь фактуры и драмы.' },
-      { emoji: '🎶', text: 'Трек, который случайно заиграет в наушниках, задаст правильный курс.' },
-      { emoji: '🥂', text: 'Тост вечера — за тех, кто умеет красиво уходить и ярко возвращаться.' },
-      { emoji: '🌸', text: 'Лёгкая ирония сегодня обезоружит любого скептика.' },
-      { emoji: '🔥', text: 'Температура в комнате вырастет, как только ты снимешь капюшон.' },
-      { emoji: '💎', text: 'Сегодня удача любит тех, кто не торгуется за своё достоинство.' },
-      { emoji: '🌙', text: 'Ночные мысли будут смелее дневных — запиши лучшую идею.' },
-      { emoji: '🎁', text: 'Небольшой бонус дня уже ждёт тебя в самом простом решении.' }
-    ];
+    // ================== TELEGRAM WEB APP INIT ==================
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#05050A');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#05050A');
+      const tgUser = tg.initDataUnsafe?.user;
+      if (tgUser?.first_name) {
+        document.getElementById('userName').textContent = tgUser.first_name;
+      }
+    }
 
+    function haptic(type = 'light') {
+      try {
+        if (tg?.HapticFeedback) {
+          if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+          else tg.HapticFeedback.impactOccurred(type);
+        }
+      } catch (e) {}
+    }
+
+    // ================== DATA ==================
+    const CATEGORIES = {
+      surprise: { label: 'Сюрприз года', color: '#F5D08A', colorName: 'Шампань' },
+      love: { label: 'Любовь', color: '#F472B6', colorName: 'Розовый кварц' },
+      career: { label: 'Карьера и деньги', color: '#60A5FA', colorName: 'Сапфир' },
+      travel: { label: 'Путешествия', color: '#34D399', colorName: 'Изумруд' },
+      harmony: { label: 'Внутренняя гармония', color: '#A78BFA', colorName: 'Аметист' }
+    };
+
+    const PREDICTIONS = {
+      surprise: [
+        'В первые месяцы 2027 года случайная встреча откроет дверь, о которой вы даже не подозревали.',
+        'То, что вы долго откладывали, сложится само собой в самый красивый момент зимы.',
+        'Вас ждёт неожиданное приглашение, которое подарит одну из лучших историй года.',
+        'Вселенная готовит вам тихий, но очень ценный подарок — именно тогда, когда вы выдохнете.'
+      ],
+      love: [
+        'В 2027 году рядом окажется человек, с которым молчание звучит так же тепло, как признание.',
+        'Ваши чувства выйдут на новый уровень доверия и нежности. Позвольте себе быть собой.',
+        'Весна принесёт лёгкий ветер перемен и красивое начало, которое согреет надолго.',
+        'Старый диалог получит светлое продолжение — искренность станет главным ключом.'
+      ],
+      career: [
+        'Ваша идея, рождённая в тишине, получит поддержку и вырастет в заметный проект в 2027 году.',
+        'Финансовый поток станет ровнее и щедрее: смело просите больше за свой талант.',
+        'Партнёрство, начатое в первом полугодии, откроет доступ к новым возможностям и масштабу.',
+        'Сосредоточьтесь на одном главном шаге — результат приятно удивит уже к середине лета.'
+      ],
+      travel: [
+        'В 2027 году на вашей карте появится город, огни которого навсегда останутся в памяти.',
+        'Спонтанная поездка на выходные подарит ощущение полной перезагрузки и свободы.',
+        'Море или горы — выбирайте сердцем. Дорога приведёт вас к нужному ответу.',
+        'Чемодан, билет в один конец на пару дней и горячий кофе на рассвете: это ваш код года.'
+      ],
+      harmony: [
+        'Вы научитесь отпускать лишнее без сожаления — и в душе появится кристальная ясность.',
+        '2027 год станет годом мягкой силы: меньше суеты, больше вкусных утр и тихих радостей.',
+        'Интуиция будет работать безупречно. Доверьтесь первому чувству — оно не подведёт.',
+        'Баланс вернётся сам, как только вы выберете свой комфорт вместо чужих ожиданий.'
+      ]
+    };
+
+    const TAROT_SLOTS = ['Оставить в 2026', 'Скрытая сила 2027', 'Главный подарок'];
     const TAROT_DECK = [
-      { emoji: '👑', title: 'Император Блёсток', text: 'Ты задаёшь правила вечера. Никаких оправданий — только королевский тайминг.' },
-      { emoji: '🍸', title: 'Кубок Искушения', text: 'Кто-то тянется к твоему вниманию, как к последнему бокалу шампанского.' },
-      { emoji: '🔥', title: 'Башня Драмы', text: 'Чужой сценарий рушится, а ты уже строишь новый — красивее и дороже.' },
-      { emoji: '🌙', title: 'Луна в Бархате', text: 'Ответ придёт во сне или в полночном сообщении. Не торопи события.' },
-      { emoji: '💎', title: 'Звезда Подиума', text: 'Все софиты наведены на тебя. Даже если ты просто вышел за хлебом.' },
-      { emoji: '💘', title: 'Туз Флирта', text: 'Лёгкая шутка сегодня запустит серьёзную симпатию. Лови момент.' },
-      { emoji: '⚡', title: 'Колесница Азарта', text: 'Скорость решает. Решительный шаг принесёт больше, чем долгий анализ.' },
-      { emoji: '🎭', title: 'Маска Тайны', text: 'Не выкладывай все карты сразу — недосказанность сейчас твоя валюта.' },
-      { emoji: '🥂', title: 'Праздник Урожая', text: 'Старые вложения в стиль и харизму возвращаются с процентами.' },
-      { emoji: '🗝️', title: 'Ключ от Афтерпати', text: 'Тебя позовут туда, куда пускают по списку.' },
-      { emoji: '🌹', title: 'Королева Иронии', text: 'Твой сарказм сегодня острый, но притягательный — устоять сложно.' },
-      { emoji: '🎆', title: 'Искра 2027', text: 'Карта предвещает яркий старт года и знакомство с вайбом «мы совпали».' },
-      { emoji: '🛡️', title: 'Границы Люкса', text: 'Отказ сегодня звучит как апгрейд самооценки. Береги свой ресурс.' },
-      { emoji: '🍒', title: 'Сладкий Риск', text: 'Позволь себе один лишний десерт и один лишний комплимент.' },
-      { emoji: '🌟', title: 'Судьбоносный Кадр', text: 'Момент, который захочется сохранить в избранное навсегда.' },
-      { emoji: '🪩', title: 'Шар Зеркальный', text: 'Отражаешь ровно столько тепла, сколько получаешь — и ни каплей меньше.' },
-      { emoji: '🕯️', title: 'Тайный Поклонник', text: 'Он смотрит издалека, но скоро найдёт повод подойти ближе.' },
-      { emoji: '🚀', title: 'Взлёт Выше Крыш', text: 'Планка поднята, и ты уверенно перешагиваешь её без разбега.' },
-      { emoji: '🦋', title: 'Метаморфоза', text: 'Старый образ пора отпустить — впереди версия 2.0.' },
-      { emoji: '🏆', title: 'Кубок Триумфа', text: 'Победа будет за тобой, если не размениваться на мелочи.' },
-      { emoji: '❄️', title: 'Хрустальный Холод', text: 'Спокойная дистанция сегодня работает сильнее любых слов.' },
-      { emoji: '🎶', title: 'Ритм Сердца', text: 'Совпадение вкусов окажется самым честным признанием.' },
-      { emoji: '🧳', title: 'Билет в Новый Город', text: 'Дорога зовёт — даже короткий выезд перезагрузит голову.' },
-      { emoji: '💫', title: 'Желание Сбылось', text: 'Карта подтверждает: то, о чём ты шептал вслух, уже в пути.' },
-      { emoji: '🖤', title: 'Ночной Козырь', text: 'Главный ход припрятан под рукавом — выложи его в нужную секунду.' },
-      { emoji: '🍾', title: 'Салют Настроения', text: 'Повод не нужен, когда внутри уже играет оркестр.' },
-      { emoji: '🧲', title: 'Магнит Взглядов', text: 'Сопротивление бесполезно: сегодня ты притягиваешь без усилий.' },
-      { emoji: '📜', title: 'Судьба Пишет Вслух', text: 'Слова, сказанные сегодня, станут красивой историей.' },
-      { emoji: '🧸', title: 'Тёплый Финал', text: 'После бурных эмоций тебя ждёт уют, который лечит.' },
-      { emoji: '🌈', title: 'Спектр Удачи', text: 'Все оттенки года складываются в твою пользу.' },
-      { emoji: '👑', title: 'Корона Без Торга', text: 'Не примеряй чужие сомнения — твоя корона сидит идеально.' },
-      { emoji: '✨', title: 'Золотая Пыль', text: 'Любое дело, к которому прикоснёшься с душой, засияет.' },
-      { emoji: '🎄', title: 'Еловый Талисман', text: 'Новый 2027 год принесёт тёплый круг людей и смелые идеи.' },
-      { emoji: '🥂', title: 'Золотой Тост', text: 'Твой бокал всегда полон красивых совпадений и верных ответов.' },
-      { emoji: '🧊', title: 'Кристалл Ясности', text: 'Ты мгновенно видишь, кто стоит внимания, а кто тратит время.' },
-      { emoji: '🎇', title: 'Бенгальский Огонь', text: 'Короткая искра превратится в долгий, незабываемый сюжет.' }
+      { icon: '🌟', name: 'Звезда', desc: 'Время веры в мечту. Даже если путь кажется длинным, ваш внутренний свет уже ведёт вас к точному адресу.' },
+      { icon: '🌙', name: 'Луна', desc: 'Прислушайтесь к снам и тихим знакам. Не всё нужно логически объяснять — иногда лучше просто почувствовать.' },
+      { icon: '☀️', name: 'Солнце', desc: 'Ясность, тепло и триумф. 2027 год одарит вас энергией, которой хватит на самые смелые замыслы.' },
+      { icon: '🗝️', name: 'Ключ', desc: 'Ответ уже в ваших руках. Смелое решение откроет пространство, которое раньше казалось закрытым.' },
+      { icon: '🕊️', name: 'Тишина', desc: 'Отпустите прошлую спешку. Всё, что уходит, освобождает место для по-настоящему гармоничных событий.' },
+      { icon: '💎', name: 'Кристалл', desc: 'Чистота намерений и твёрдость духа. Вы соберёте воедино опыт прошлых лет и превратите его в силу.' }
     ];
 
-    const PROPHECIES_2027 = [
-      'В 2027 году твоя главная суперсила — безупречный тайминг: ты будешь появляться ровно там, где раздают лучшие шансы, комплименты и приглашения.',
-      '2027 принесёт роман с сюжетом: сначала лёгкая перепалка в стиле ромкома, затем ночные прогулки и уверенность, что всё было не зря.',
-      'Год обновления гардероба и круга общения: лишние люди отсеются сами, а рядом останутся те, кто разделяет твой юмор и амбиции.',
-      'В 2027 тебя ждёт финансовый рывок через смелую идею — ту самую, которую друзья сначала назовут авантюрой, а потом попросят совета.',
-      'Главный тренд твоего 2027 года — спокойная роскошь: меньше суеты, больше качества, путешествий и моментов, от которых перехватывает дыхание.',
-      'В 2027 году ты научишься говорить «нет» с улыбкой миллионера — и именно это откроет двери в самые закрытые пространства.',
-      'Ожидается яркий курортный или зимний роман, который начнётся с общего плейлиста и закончится совместным альбомом фото.',
-      '2027 подарит апгрейд уверенности: ты перестанешь ждать одобрения и начнёшь собирать аплодисменты за подлинность.',
-      'Год больших поездок и маленьких чудес: минимум дважды за 2027 ты поймаешь себя на мысли «вот это жизнь».',
-      'В 2027 году старый знакомый вернётся с извинениями и комплиментами, но к тому моменту твоё сердце будет занято кое-чем гораздо интереснее.',
-      'Твой 2027-й пройдёт под знаком творческого взрыва: проект, хобби или образ станут вирусными в твоём окружении.',
-      'В 2027 удача будет приходить через людей с хорошим чувством юмора — держись ближе к тем, кто умеет смеяться над собой.',
-      'Год красивых финалов и ещё более дерзких начал: ты закроешь старые гештальты и встретишь зиму с полным чемоданом планов.',
-      'В 2027 году тебе достанется роль главного совета в компании — и каждый твой прогноз сбудется с точностью до детали.',
-      '2027 принесёт гармонию между драйвом и отдыхом: ты научишься сиять ярко, не сжигая себя дотла.',
-      'Главное событие 2027 года случится в месяц, который ты сейчас даже не рассматриваешь как ключевой.',
-      'В 2027 ты соберёшь коллекцию незабываемых вечеров — от камерных ужинов до ночей под салютами.',
-      'Год смелых решений в любви: без игр в молчанку, с честным интересом и взаимным притяжением.',
-      'В 2027 твоя аура станет настолько плотной, что даже плохая погода будет обходить твои планы стороной.',
-      '2027 подарит встречу с человеком, который поймёт твои отсылки с полуслова и добавит в жизнь ещё больше блёсток.',
-      'В 2027 году ты выйдешь на новый уровень комфорта — от утреннего кофе до билетов в первый ряд.',
-      'Год триумфального возвращения: то, что ты отложил на потом, выстрелит громче всех ожиданий.',
-      'В 2027 тебя ждёт щедрый сезон подарков — материальных, эмоциональных и судьбоносных.',
-      '2027 научит тебя выбирать себя первым — и удивительным образом именно тогда мир начнёт давать тебе максимум.',
-      'В 2027 году твоя история станет эталоном красивого апгрейда: больше света, больше смеха, больше свободы.',
-      'Главный девиз 2027 для тебя: «Сначала искры, потом аплодисменты, и никакого сожаления».',
-      'В 2027 тебя ждёт неожиданное приглашение за границу или в другой мегаполис, которое разделит год на «до» и «после».',
-      '2027 укрепит твой внутренний стержень: любая буря будет выглядеть как декорация для твоего портрета.',
-      'В 2027 году ты найдёшь свой фирменный стиль — такой, что его захотят повторить, но не смогут.',
-      'Итог 2027 года будет простым: ты сиял, любил, рисковал и забрал своё сполна.',
-      'В 2027 году твой новогодний план сбудется быстрее, чем успеет остыть шампанское.',
-      '2027 принесёт статус «главного вдохновителя» в чатах: твои идеи будут запускать целые вечеринки.'
+    const COOKIES = [
+      { icon: '🎄', title: 'Ёлочный шар', msg: 'В январе вас ждёт маленькое чудо, которое задаст тон всему году.' },
+      { icon: '⭐', title: 'Вифлеемская звезда', msg: 'Не бойтесь сиять ярче — рядом есть те, кого ваш свет вдохновляет.' },
+      { icon: '🔔', title: 'Золотой бубенец', msg: 'Хорошая новость уже в пути. Держите сердце открытым для сюрприза.' },
+      { icon: '❄️', title: 'Снежинка', msg: 'Ваша уникальность — ваш главный козырь в 2027 году.' }
     ];
 
-    const TOTAL_PREDICTION_POOL = DAY_PREDICTIONS.length + TAROT_DECK.length + PROPHECIES_2027.length;
-// ... existing code ...
-    function defaultState() {
-      return {
-        entered: false,
-        sparks: 60,
-        sound: true,
-        dayPrediction: null,
-        lastDayDate: '',
-        currentCard: TAROT_DECK[0],
-        cardFlipped: false,
-        prophecy2027: '',
-        history: [],
-        discoveredKeys: [],
-        plans: [
-          { id: 'p-1', text: '🎄 Встретить 2027 в лучшем образе и с сильным окружением', done: false },
-          { id: 'p-2', text: '✈️ Выбраться в спонтанную поездку на выходные', done: false }
-        ],
-        planFilter: 'all',
-        decks: {
-          day: shuffleArray(DAY_PREDICTIONS.map((_, i) => i)),
-          tarot: shuffleArray(TAROT_DECK.map((_, i) => i)),
-          y2027: shuffleArray(PROPHECIES_2027.map((_, i) => i))
-        },
-        best1: 0,
-        best2: 0
-      };
-    }
+    const VIBES = {
+      moods: ['Бархатный джаз у камина', 'Снежное утро и эспрессо', 'Огни ночного проспекта', 'Тихий винил под пледом'],
+      places: ['Альпийское шале', 'Крыша с видом на салют', 'Уютная кофейня у канала', 'Сосновый берег'],
+      symbols: ['Золотой ключ', 'Серебряный компас', 'Хрустальный бокал', 'Северное сияние']
+    };
 
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function drawFromDeck(deckKey, pool) {
-      if (!Array.isArray(state.decks[deckKey]) || state.decks[deckKey].length === 0) {
-        state.decks[deckKey] = shuffleArray(pool.map((_, i) => i));
-      }
-      const idx = state.decks[deckKey].pop();
-      const safeIdx = idx % pool.length;
-      const key = `${deckKey}:${safeIdx}`;
-      if (!Array.isArray(state.discoveredKeys)) state.discoveredKeys = [];
-      if (!state.discoveredKeys.includes(key)) {
-        state.discoveredKeys.push(key);
-      }
-      return pool[safeIdx];
-    }
-
-    function resetDeck(deckKey) {
-      const pools = { day: DAY_PREDICTIONS, tarot: TAROT_DECK, y2027: PROPHECIES_2027 };
-      state.decks[deckKey] = shuffleArray(pools[deckKey].map((_, i) => i));
-      saveState();
-      renderOracle();
-      beep(660, 0.08);
-      toast('Колода перетасована без повторов');
-    }
+    // ================== STATE & STORAGE ==================
+    const STORAGE_KEY = 'oracle2027_state_v1';
+    let state = {
+      energy: 0,
+      saved: [],
+      snowEnabled: true,
+      motionEnabled: true
+    };
+    let currentCategory = 'surprise';
+    let lastPrediction = null;
+    let currentTarot = [];
 
     function loadState() {
-      const base = defaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            ...base,
-            ...parsed,
-            sparks: Number.isFinite(Number(parsed.sparks)) ? Number(parsed.sparks) : base.sparks,
-            best1: Number.isFinite(Number(parsed.best1)) ? Number(parsed.best1) : base.best1,
-            best2: Number.isFinite(Number(parsed.best2)) ? Number(parsed.best2) : base.best2,
-            history: Array.isArray(parsed.history) ? parsed.history.slice(0, 60) : base.history,
-            discoveredKeys: Array.isArray(parsed.discoveredKeys) ? parsed.discoveredKeys.slice(0, 200) : base.discoveredKeys,
-            plans: Array.isArray(parsed.plans) ? parsed.plans : base.plans,
-            decks: {
-              day: Array.isArray(parsed.decks?.day) && parsed.decks.day.length ? parsed.decks.day : base.decks.day,
-              tarot: Array.isArray(parsed.decks?.tarot) && parsed.decks.tarot.length ? parsed.decks.tarot : base.decks.tarot,
-              y2027: Array.isArray(parsed.decks?.y2027) && parsed.decks.y2027.length ? parsed.decks.y2027 : base.decks.y2027
-            }
-          };
-        }
-        for (const key of LEGACY_KEYS) {
-          const legacyRaw = localStorage.getItem(key);
-          if (legacyRaw) {
-            const legacy = JSON.parse(legacyRaw);
-            return {
-              ...base,
-              sparks: Number.isFinite(Number(legacy.sparks)) ? Number(legacy.sparks) : base.sparks,
-              dayPrediction: legacy.dayPrediction || null,
-              lastDayDate: legacy.lastDayDate || '',
-              currentCard: legacy.currentCard || base.currentCard,
-              prophecy2027: legacy.prophecy2027 || '',
-              history: Array.isArray(legacy.history) ? legacy.history.slice(0, 60) : base.history,
-              best1: Number.isFinite(Number(legacy.best1)) ? Number(legacy.best1) : 0,
-              best2: Number.isFinite(Number(legacy.best2)) ? Number(legacy.best2) : 0
-            };
-          }
-        }
-      } catch {}
-      return base;
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
     }
 
-    let state = loadState();
-    let audioCtx = null;
-// ... existing code ...
-    function pushHistory(emoji, title, detail = '') {
-      state.history.unshift({
-        emoji,
-        title,
-        detail,
-        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function updateEnergyUI() {
+      document.getElementById('headerEnergy').textContent = state.energy;
+      document.getElementById('diaryEnergy').textContent = state.energy;
+
+      let rank = 'Искатель чудес';
+      let nextHint = `До «Мастер света»: ${Math.max(0, 5 - state.energy)}`;
+      let pct = Math.min(100, (state.energy / 5) * 100);
+
+      if (state.energy >= 12) {
+        rank = 'Хранитель тайн';
+        nextHint = 'Максимальный уровень ✨';
+        pct = 100;
+      } else if (state.energy >= 5) {
+        rank = 'Мастер света';
+        nextHint = `До «Хранитель тайн»: ${12 - state.energy}`;
+        pct = Math.min(100, ((state.energy - 5) / 7) * 100);
+      }
+      document.getElementById('userRank').textContent = rank;
+      document.getElementById('nextRankHint').textContent = nextHint;
+      document.getElementById('energyBar').style.width = `${Math.max(8, pct)}%`;
+    }
+
+    function addEnergy(amount = 1) {
+      state.energy += amount;
+      saveState();
+      updateEnergyUI();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // ================== COUNTDOWN TO 2027 ==================
+    function updateCountdown() {
+      const target = new Date('2027-01-01T00:00:00').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // ================== NAVIGATION ==================
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const navIndicator = document.getElementById('navIndicator');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic('light');
+        const idx = Number(btn.dataset.idx);
+        const tabId = btn.dataset.tab;
+        navIndicator.style.transform = `translateX(${idx * 100}%)`;
+        navBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabPanels.forEach(p => p.classList.remove('active'));
+        document.getElementById(`tab-${tabId}`).classList.add('active');
+        if (tabId === 'diary') renderDiary();
       });
-      state.history = state.history.slice(0, 60);
+    });
+
+    // ================== CATEGORY BAR ==================
+    document.querySelectorAll('#categoryBar .glass-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        haptic('light');
+        document.querySelectorAll('#categoryBar .glass-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentCategory = pill.dataset.cat;
+      });
+    });
+
+    // ================== CRYSTAL BALL LOGIC ==================
+    const orbStage = document.getElementById('orbStage');
+    const orbSphere = document.getElementById('orbSphere');
+    const orbProgressCircle = document.getElementById('orbProgressCircle');
+    const RING_CIRCUMFERENCE = 691.15;
+    let holdTimer = null;
+    let holdStart = 0;
+    let isHolding = false;
+    const HOLD_DURATION = 950;
+
+    function generatePrediction() {
+      const pool = PREDICTIONS[currentCategory];
+      const text = pool[Math.floor(Math.random() * pool.length)];
+      const nums = Array.from({ length: 3 }, () => Math.floor(Math.random() * 31) + 1)
+        .sort((a, b) => a - b)
+        .join(' • ');
+      const catInfo = CATEGORIES[currentCategory];
+
+      lastPrediction = {
+        id: Date.now(),
+        category: currentCategory,
+        categoryLabel: catInfo.label,
+        text,
+        numbers: nums,
+        color: catInfo.color,
+        colorName: catInfo.colorName,
+        date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
+      };
+
+      document.getElementById('predCategoryBadge').textContent = catInfo.label;
+      document.getElementById('predText').textContent = text;
+      document.getElementById('predNumbers').textContent = nums;
+      document.getElementById('predColorDot').style.backgroundColor = catInfo.color;
+      document.getElementById('predColorName').textContent = catInfo.colorName;
+
+      const resCard = document.getElementById('predictionResult');
+      resCard.classList.remove('hidden');
+      resCard.style.animation = 'none';
+      resCard.offsetHeight; // reflow
+      resCard.style.animation = 'tabIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+
+      document.getElementById('orbIcon').textContent = '✨';
+      document.getElementById('orbHint').textContent = 'Знак открыт';
+
+      addEnergy(1);
+      haptic('success');
+      triggerConfetti(window.innerWidth / 2, orbSphere.getBoundingClientRect().top + 90);
     }
 
-    function claimDailyPrediction(paid) {
-      const today = todayKey();
-      if (!paid && state.lastDayDate === today && state.dayPrediction) {
-        toast('Сегодняшний прогноз уже открыт');
+    function updateHoldProgress() {
+      if (!isHolding) return;
+      const elapsed = Date.now() - holdStart;
+      const progress = Math.min(1, elapsed / HOLD_DURATION);
+      orbProgressCircle.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
+      if (progress >= 1) {
+        endHold(true);
+      } else {
+        holdTimer = requestAnimationFrame(updateHoldProgress);
+      }
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      isHolding = true;
+      holdStart = Date.now();
+      orbStage.classList.add('holding');
+      document.getElementById('orbHint').textContent = 'Фокусирую энергию...';
+      haptic('medium');
+      holdTimer = requestAnimationFrame(updateHoldProgress);
+    }
+
+    function endHold(completed = false) {
+      if (!isHolding) return;
+      const elapsed = Date.now() - holdStart;
+      isHolding = false;
+      cancelAnimationFrame(holdTimer);
+      orbStage.classList.remove('holding');
+      orbProgressCircle.style.strokeDashoffset = RING_CIRCUMFERENCE;
+      // Trigger on either full hold OR quick tap
+      if (completed || elapsed < 320) {
+        generatePrediction();
+      } else {
+        document.getElementById('orbHint').textContent = 'Коснись или удерживай';
+      }
+    }
+
+    orbSphere.addEventListener('pointerdown', startHold);
+    window.addEventListener('pointerup', () => endHold(false));
+    window.addEventListener('pointercancel', () => endHold(false));
+
+    // Save & Share
+    document.getElementById('savePredBtn').addEventListener('click', () => {
+      if (!lastPrediction) return;
+      if (state.saved.some(s => s.id === lastPrediction.id)) {
+        showToast('Уже в дневнике');
         return;
       }
-      if (paid) {
-        if (state.sparks < 10) {
-          toast('Не хватает 10 ⭐');
-          return;
-        }
-        state.sparks -= 10;
-      }
-      const picked = drawFromDeck('day', DAY_PREDICTIONS);
-      state.dayPrediction = picked;
-      state.lastDayDate = today;
-      pushHistory(picked.emoji, 'Прогноз дня', picked.text);
+      state.saved.unshift(lastPrediction);
       saveState();
-      syncUI();
-      beep(780, 0.09);
-      confetti(14);
-    }
+      haptic('success');
+      showToast('✨ Сохранено в дневник');
+    });
 
-    function drawTarot() {
-      if (state.sparks < 15) {
-        toast('Нужно 15 ⭐ для гадания');
-        return;
-      }
-      state.sparks -= 15;
-      const picked = drawFromDeck('tarot', TAROT_DECK);
-      state.currentCard = picked;
-      state.cardFlipped = true;
-      pushHistory(picked.emoji, picked.title, picked.text);
-      saveState();
-      syncUI();
-      beep(880, 0.1);
-      confetti(22);
-    }
-
-    function flipTarot() {
-      state.cardFlipped = !state.cardFlipped;
-      saveState();
-      renderOracle();
-      beep(620, 0.06);
-    }
-
-    function unlock2027() {
-      if (state.sparks < 30) {
-        toast('Нужно 30 ⭐ для прогноза 2027');
-        return;
-      }
-      state.sparks -= 30;
-      state.prophecy2027 = drawFromDeck('y2027', PROPHECIES_2027);
-      pushHistory('👑', 'Главный 2027', state.prophecy2027);
-      saveState();
-      syncUI();
-      beep(980, 0.14, 'triangle');
-      confetti(34);
-    }
-
-    function copyToClipboard(text) {
+    document.getElementById('sharePredBtn').addEventListener('click', () => {
+      if (!lastPrediction) return;
+      const shareText = `🔮 Моё предсказание на 2027 год (${lastPrediction.categoryLabel}):\n«${lastPrediction.text}»\nЧисла удачи: ${lastPrediction.numbers}`;
       try {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
+        ta.value = shareText;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
-        ta.remove();
-      } catch {}
-    }
+        document.body.removeChild(ta);
+      } catch (e) {}
+      haptic('light');
+      showToast('📋 Скопировано для Telegram');
+    });
 
-    function copyOracleText(kind) {
-      if (kind === 'tarot' && state.currentCard) {
-        copyToClipboard(`${state.currentCard.emoji} ${state.currentCard.title} — ${state.currentCard.text}`);
-        toast('Карта скопирована');
-      }
-    }
+    // ================== TAROT LOGIC ==================
+    function renderTarot(shuffle = false) {
+      const grid = document.getElementById('tarotGrid');
+      const shuffled = [...TAROT_DECK].sort(() => Math.random() - 0.5).slice(0, 3);
+      currentTarot = shuffled;
+      grid.innerHTML = '';
 
-    function share2027() {
-      const text = state.prophecy2027 || 'Открой своё предсказание на 2027 год в «АУРА & БЛЁСТКИ».';
-      copyToClipboard(`👑 2027: ${text}`);
-      if (tg && tg.switchInlineQuery) {
-        try { tg.switchInlineQuery(text.slice(0, 140), ['users', 'groups']); } catch {}
-      }
-      toast('Прогноз 2027 скопирован');
-    }
-
-    function addPlan(e) {
-      e.preventDefault();
-      const input = document.getElementById('plan-input');
-      const text = input.value.trim();
-      if (!text) return;
-      state.plans.unshift({ id: `p-${Date.now()}`, text, done: false });
-      input.value = '';
-      saveState();
-      renderPlans();
-      beep(740, 0.07);
-      toast('План на 2027 сохранён');
-    }
-
-    function addPresetPlan(text) {
-      state.plans.unshift({ id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, text, done: false });
-      saveState();
-      renderPlans();
-      beep(740, 0.07);
-      toast('Добавлено в планы 2027');
-    }
-
-    function togglePlan(id) {
-      const plan = state.plans.find(p => p.id === id);
-      if (!plan) return;
-      plan.done = !plan.done;
-      saveState();
-      renderPlans();
-      beep(plan.done ? 900 : 540, 0.07);
-      if (plan.done) confetti(12);
-    }
-
-    function deletePlan(id) {
-      state.plans = state.plans.filter(p => p.id !== id);
-      saveState();
-      renderPlans();
-      beep(380, 0.06);
-    }
-
-    function setPlanFilter(filter) {
-      state.planFilter = filter;
-      saveState();
-      renderPlans();
-    }
-
-    function renderPlans() {
-      const total = state.plans.length;
-      const done = state.plans.filter(p => p.done).length;
-      const badge = document.getElementById('plans-progress');
-      if (badge) badge.textContent = `${done}/${total}`;
-
-      document.querySelectorAll('.pf-btn').forEach(btn => {
-        const active = btn.dataset.pf === state.planFilter;
-        btn.className = active
-          ? 'pf-btn flex-1 py-2 rounded-2xl text-[11px] font-black bg-white/15 text-white'
-          : 'pf-btn flex-1 py-2 rounded-2xl text-[11px] font-bold text-[#c084fc]';
-      });
-
-      const list = document.getElementById('plans-list');
-      if (!list) return;
-      const filtered = state.plans.filter(p => {
-        if (state.planFilter === 'active') return !p.done;
-        if (state.planFilter === 'done') return p.done;
-        return true;
-      });
-
-      list.innerHTML = filtered.length
-        ? filtered.map(p => `
-            <div class="liquid-glass rounded-2xl p-3 flex items-center gap-3">
-              <button onclick="togglePlan('${p.id}')" class="w-6 h-6 rounded-xl border ${p.done ? 'bg-emerald-400/25 border-emerald-300 text-emerald-200' : 'bg-white/5 border-white/25 text-transparent'} flex items-center justify-center text-xs font-black shrink-0">
-                ✓
-              </button>
-              <div class="flex-1 text-xs ${p.done ? 'line-through text-white/50' : 'text-white'} break-words">${escapeHtml(p.text)}</div>
-              <button onclick="deletePlan('${p.id}')" class="w-7 h-7 rounded-xl bg-white/5 text-[#d8b4fe]/70 hover:text-rose-300 text-xs shrink-0">✕</button>
+      shuffled.forEach((card, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'tarot-perspective';
+        wrap.innerHTML = `
+          <div class="tarot-card-inner ${shuffle ? 'shuffling' : ''}" data-idx="${i}">
+            <div class="tarot-face tarot-back">
+              <div class="w-10 h-10 rounded-full border border-amber-200/35 flex items-center justify-center text-champagne text-lg mb-2">✦</div>
+              <span class="text-[9px] uppercase tracking-widest text-white/55 px-1 text-center leading-tight">${TAROT_SLOTS[i]}</span>
             </div>
-          `).join('')
-        : '<div class="liquid-glass rounded-2xl p-5 text-center text-xs text-[#d8b4fe]/70">Здесь пока пусто — добавь цель на 2027 год.</div>';
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderFullHistory() {
-      const box = document.getElementById('full-history-list');
-      if (!box) return;
-      box.innerHTML = state.history.length
-        ? state.history.map(h => `
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-3 flex flex-col gap-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-black text-white">${h.emoji} ${escapeHtml(h.title)}</span>
-                <span class="text-[10px] text-[#c084fc]">${h.time}</span>
-              </div>
-              ${h.detail ? `<div class="text-[11px] text-[#e9d5ff]/85 leading-relaxed">${escapeHtml(h.detail)}</div>` : ''}
+            <div class="tarot-face tarot-front">
+              <span class="text-[9px] uppercase tracking-wider text-champagne/80 font-semibold">${TAROT_SLOTS[i]}</span>
+              <span class="text-4xl drop-shadow-[0_0_12px_rgba(245,208,138,0.6)]">${card.icon}</span>
+              <span class="font-display font-bold text-xs text-white">${card.name}</span>
             </div>
-          `).join('')
-        : '<div class="text-xs text-[#d8b4fe]/60 text-center py-6">История пока пуста.</div>';
-    }
-
-    function renderOracle() {
-// ... existing code ...
-      const discovery = document.getElementById('discovery-counter');
-      if (discovery) {
-        const count = Array.isArray(state.discoveredKeys) ? state.discoveredKeys.length : 0;
-        discovery.textContent = `2027 • Открыто ${count}/${TOTAL_PREDICTION_POOL}`;
-      }
-      renderPlans();
-      renderFullHistory();
-    }
-
-    function switchTab(tab) {
-      stopAllGames();
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      ['oracle', 'games', 'plans', 'history'].forEach(t => {
-        const el = document.getElementById(`nav-${t}`);
-        if (!el) return;
-        const active = t === tab;
-        el.className = active
-          ? 'py-2 rounded-2xl bg-white/15 text-white text-[11px] font-black flex flex-col items-center justify-center gap-0.5'
-          : 'py-2 rounded-2xl text-[#c084fc] text-[11px] font-bold flex flex-col items-center justify-center gap-0.5';
+          </div>
+        `;
+        const inner = wrap.querySelector('.tarot-card-inner');
+        inner.addEventListener('click', () => {
+          if (!inner.classList.contains('flipped')) {
+            inner.classList.add('flipped');
+            addEnergy(1);
+            haptic('medium');
+            const rect = inner.getBoundingClientRect();
+            triggerConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+          } else {
+            openSheet(card.icon, TAROT_SLOTS[i], card.name, card.desc);
+          }
+        });
+        grid.appendChild(wrap);
       });
     }
-// ... existing code ...
-    // Starfield + subtle New Year snow
-    (function initSky() {
-      const canvas = document.getElementById('starfield');
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0;
-      const stars = Array.from({ length: 75 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 1.6 + 0.4,
-        a: Math.random() * 0.8 + 0.2,
-        s: (Math.random() - 0.5) * 0.002
-      }));
-      const snow = Array.from({ length: 34 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 2.2 + 1,
-        vy: Math.random() * 0.0014 + 0.0006,
-        vx: (Math.random() - 0.5) * 0.0005,
-        a: Math.random() * 0.45 + 0.2
-      }));
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize);
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (const st of stars) {
-          st.a += st.s;
-          if (st.a < 0.15 || st.a > 0.95) st.s *= -1;
-          ctx.fillStyle = `rgba(244, 224, 255, ${st.a})`;
-          ctx.beginPath();
-          ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        for (const fl of snow) {
-          fl.y += fl.vy;
-          fl.x += fl.vx;
-          if (fl.y > 1.02) { fl.y = -0.02; fl.x = Math.random(); }
-          if (fl.x > 1.02) fl.x = -0.02;
-          if (fl.x < -0.02) fl.x = 1.02;
-          ctx.fillStyle = `rgba(255, 248, 231, ${fl.a})`;
-          ctx.beginPath();
-          ctx.arc(fl.x * w, fl.y * h, fl.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-// ... existing code ...
-    if (state.entered) {
-      document.getElementById('welcome-screen').classList.add('hidden');
+
+    document.getElementById('shuffleTarotBtn').addEventListener('click', () => {
+      haptic('medium');
+      renderTarot(true);
+    });
+
+    // ================== COOKIES & VIBE ==================
+    function renderCookies() {
+      const grid = document.getElementById('cookieGrid');
+      grid.innerHTML = '';
+      COOKIES.forEach((c) => {
+        const el = document.createElement('div');
+        el.className = 'glass-card p-4 text-center cookie-orb flex flex-col items-center justify-center';
+        el.innerHTML = `
+          <div class="text-4xl mb-2 drop-shadow-[0_0_16px_rgba(245,208,138,0.45)]">${c.icon}</div>
+          <div class="font-display font-semibold text-xs text-white">${c.title}</div>
+          <div class="text-[10px] text-white/45 mt-1">Нажми, чтобы раскрыть</div>
+        `;
+        el.addEventListener('click', () => {
+          el.classList.remove('cracked');
+          el.offsetHeight;
+          el.classList.add('cracked');
+          addEnergy(1);
+          haptic('success');
+          const r = el.getBoundingClientRect();
+          triggerConfetti(r.left + r.width / 2, r.top + r.height / 2, 20);
+          openSheet(c.icon, 'Новогодний знак', c.title, c.msg);
+        });
+        grid.appendChild(el);
+      });
     }
-    syncUI();
+
+    document.getElementById('genVibeBtn').addEventListener('click', () => {
+      haptic('light');
+      document.getElementById('vibeMood').textContent = VIBES.moods[Math.floor(Math.random() * VIBES.moods.length)];
+      document.getElementById('vibePlace').textContent = VIBES.places[Math.floor(Math.random() * VIBES.places.length)];
+      document.getElementById('vibeSymbol').textContent = VIBES.symbols[Math.floor(Math.random() * VIBES.symbols.length)];
+    });
+
+    // ================== DIARY & SETTINGS ==================
+    function renderDiary() {
+      const list = document.getElementById('diaryList');
+      if (!state.saved.length) {
+        list.innerHTML = `
+          <div class="glass-card p-6 text-center">
+            <div class="text-2xl mb-1">🌌</div>
+            <p class="text-xs text-white/55">Пока пусто. Откройте предсказание в Шаре и сохраните его сюда.</p>
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = state.saved.map(item => `
+        <div class="glass-card p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-champagne">${item.categoryLabel}</span>
+            <span class="text-[10px] text-white/40">${item.date}</span>
+          </div>
+          <p class="text-xs leading-relaxed text-white/90">${item.text}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('clearDiaryBtn').addEventListener('click', () => {
+      state.saved = [];
+      saveState();
+      renderDiary();
+      showToast('Дневник очищен');
+    });
+
+    const toggleSnow = document.getElementById('toggleSnow');
+    const toggleMotion = document.getElementById('toggleMotion');
+
+    function syncToggles() {
+      toggleSnow.classList.toggle('on', state.snowEnabled);
+      toggleMotion.classList.toggle('on', state.motionEnabled);
+      document.body.classList.toggle('reduce-motion', !state.motionEnabled);
+    }
+
+    toggleSnow.addEventListener('click', () => {
+      state.snowEnabled = !state.snowEnabled;
+      saveState();
+      syncToggles();
+      haptic('light');
+    });
+    toggleMotion.addEventListener('click', () => {
+      state.motionEnabled = !state.motionEnabled;
+      saveState();
+      syncToggles();
+      haptic('light');
+    });
+
+    // ================== GLASS BOTTOM SHEET ==================
+    const sheetBackdrop = document.getElementById('sheetBackdrop');
+    const glassSheet = document.getElementById('glassSheet');
+
+    function openSheet(icon, subtitle, title, body) {
+      document.getElementById('sheetIcon').textContent = icon;
+      document.getElementById('sheetSubtitle').textContent = subtitle;
+      document.getElementById('sheetTitle').textContent = title;
+      document.getElementById('sheetBody').textContent = body;
+      sheetBackdrop.classList.add('open');
+      glassSheet.classList.add('open');
+    }
+
+    function closeSheet() {
+      sheetBackdrop.classList.remove('open');
+      glassSheet.classList.remove('open');
+    }
+
+    sheetBackdrop.addEventListener('click', closeSheet);
+    document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+
+    // ================== CANVAS: SNOW & GOLD CONFETTI ==================
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confCtx = confettiCanvas.getContext('2d');
+
+    let flakes = [];
+    let particles = [];
+
+    function resizeCanvases() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      flakes = Array.from({ length: 46 }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.2 + 0.7,
+        speed: Math.random() * 0.65 + 0.25,
+        drift: Math.random() * 0.4 - 0.2,
+        gold: Math.random() > 0.78,
+        alpha: Math.random() * 0.55 + 0.2
+      }));
+    }
+
+    function triggerConfetti(x, y, count = 42) {
+      const colors = ['#FFF7E0', '#F5D08A', '#D4AF37', '#A78BFA', '#F472B6'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const vel = Math.random() * 6 + 2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * vel,
+          vy: Math.sin(angle) * vel - 2,
+          size: Math.random() * 4 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1,
+          decay: Math.random() * 0.018 + 0.012
+        });
+      }
+    }
+
+    function animateCanvases() {
+      // Snow
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (state.snowEnabled) {
+        for (const f of flakes) {
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+          if (f.x > snowCanvas.width) f.x = 0;
+          if (f.x < 0) f.x = snowCanvas.width;
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = f.gold
+            ? `rgba(245, 208, 138, ${f.alpha})`
+            : `rgba(255, 255, 255, ${f.alpha})`;
+          snowCtx.fill();
+        }
+      }
+
+      // Confetti
+      confCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        confCtx.globalAlpha = p.life;
+        confCtx.fillStyle = p.color;
+        confCtx.beginPath();
+        confCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        confCtx.fill();
+      }
+      confCtx.globalAlpha = 1;
+
+      requestAnimationFrame(animateCanvases);
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+
+    // Light highlight tracking on cards
+    document.addEventListener('pointermove', (e) => {
+      document.querySelectorAll('.glass-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // ================== BOOTSTRAP ==================
+    window.addEventListener('load', () => {
+      loadState();
+      syncToggles();
+      updateEnergyUI();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderTarot(false);
+      renderCookies();
+      renderDiary();
+      resizeCanvases();
+      animateCanvases();
+    });
   </script>
 </body>
 </html>
