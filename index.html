@@ -11,12 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #05030a;
-      --bg-amethyst: #1b0b38;
-      --glass-bg: rgba(24, 14, 48, 0.56);
-      --glass-border: rgba(216, 180, 254, 0.22);
+      --bg-deep: #05020a;
+      --glass-border: rgba(216, 180, 254, 0.24);
+      --neon-pink: #ff2e7e;
       --neon-violet: #a855f7;
-      --neon-rose: #ff2e7e;
       --neon-gold: #fbbf24;
     }
 
@@ -29,8 +27,8 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: radial-gradient(circle at 20% 0%, #2a1057 0%, #0b0518 46%, #05030a 100%);
-      color: #f5ecff;
+      background: radial-gradient(circle at 22% 0%, #311168 0%, #0d051f 48%, #05020a 100%);
+      color: #f6eeff;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
@@ -45,39 +43,38 @@
     }
 
     .liquid-glass {
-      background: linear-gradient(155deg, rgba(168, 85, 247, 0.16) 0%, rgba(20, 11, 40, 0.72) 48%, rgba(255, 46, 126, 0.08) 100%);
-      backdrop-filter: blur(22px) saturate(155%);
-      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      background: linear-gradient(155deg, rgba(168, 85, 247, 0.17) 0%, rgba(19, 10, 40, 0.76) 52%, rgba(255, 46, 126, 0.09) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--glass-border);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(168, 85, 247, 0.18),
-        0 18px 42px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 18px 44px rgba(0, 0, 0, 0.58);
     }
 
-    .liquid-glass-rose {
-      background: linear-gradient(145deg, rgba(255, 46, 126, 0.24) 0%, rgba(36, 12, 66, 0.78) 55%, rgba(168, 85, 247, 0.16) 100%);
+    .liquid-glass-hot {
+      background: linear-gradient(145deg, rgba(255, 46, 126, 0.25) 0%, rgba(41, 13, 74, 0.82) 55%, rgba(168, 85, 247, 0.18) 100%);
       backdrop-filter: blur(24px) saturate(165%);
       -webkit-backdrop-filter: blur(24px) saturate(165%);
-      border: 1px solid rgba(255, 128, 179, 0.36);
+      border: 1px solid rgba(255, 138, 189, 0.38);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.26),
-        0 14px 36px rgba(255, 46, 126, 0.22);
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 16px 38px rgba(255, 46, 126, 0.24);
     }
 
-    .shimmer-btn {
-      background: linear-gradient(120deg, #7c3aed 0%, #c026d3 45%, #ff2e7e 100%);
+    .neon-btn {
+      background: linear-gradient(125deg, #7c3aed 0%, #c026d3 48%, #ff2e7e 100%);
       background-size: 200% 200%;
-      animation: gradientShift 4.5s ease infinite;
-      box-shadow: 0 8px 26px rgba(255, 46, 126, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.15s ease, filter 0.2s ease;
+      animation: neonShift 4.5s ease infinite;
+      box-shadow: 0 8px 26px rgba(255, 46, 126, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease, filter 0.2s ease;
     }
 
-    .shimmer-btn:active {
+    .neon-btn:active {
       transform: scale(0.97);
     }
 
-    @keyframes gradientShift {
+    @keyframes neonShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
@@ -87,27 +84,26 @@
       perspective: 1100px;
     }
 
-    .tarot-3d {
+    .card-3d {
       transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .tarot-3d.is-flipped {
+    .card-3d.is-flipped {
       transform: rotateY(180deg);
     }
 
-    .tarot-face {
+    .card-face {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
 
-    .tarot-back {
+    .card-back {
       transform: rotateY(180deg);
     }
 
     .custom-scroll::-webkit-scrollbar {
       width: 4px;
-      height: 4px;
     }
 
     .custom-scroll::-webkit-scrollbar-thumb {
@@ -115,22 +111,22 @@
       border-radius: 999px;
     }
 
-    @keyframes popFloat {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
-      100% { opacity: 0; transform: translate(-50%, -46px) scale(1.18); }
+    @keyframes floatSplash {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
     }
 
-    .float-gain {
-      animation: popFloat 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .float-splash {
+      animation: floatSplash 3.4s ease-in-out infinite;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 46, 126, 0.45); }
-      50% { box-shadow: 0 0 0 10px rgba(255, 46, 126, 0); }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .glow-ring {
-      animation: pulseGlow 2.4s infinite;
+    .orbit-ring {
+      animation: orbitSpin 12s linear infinite;
     }
   </style>
 </head>
@@ -139,142 +135,126 @@
   <canvas id="starfield"></canvas>
 
   <!-- Confetti Layer -->
-  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[130] overflow-hidden"></div>
+  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[140] overflow-hidden"></div>
 
-  <!-- Toast Banner -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[140] px-4 py-2.5 rounded-2xl liquid-glass-rose text-xs font-extrabold text-white tracking-wide opacity-0 pointer-events-none transition-all duration-300 max-w-[370px] text-center"></div>
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[150] px-4 py-2.5 rounded-2xl liquid-glass-hot text-xs font-extrabold text-white tracking-wide opacity-0 pointer-events-none transition-all duration-300 max-w-[360px] text-center"></div>
 
-  <!-- 9:16 Telegram Mini App Container -->
+  <!-- App Container (9:16 TMA) -->
   <div class="relative z-10 w-full max-w-[430px] min-h-screen flex flex-col pb-24">
 
-    <!-- ================= 1. WELCOME / ONBOARDING SCREEN ================= -->
-    <section id="welcome-screen" class="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[#05030a]/85 backdrop-blur-xl">
-      <div class="w-full max-w-[392px] liquid-glass rounded-[32px] p-6 flex flex-col gap-4 relative overflow-hidden">
-        <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-[#ff2e7e]/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-[#8b5cf6]/25 blur-3xl pointer-events-none"></div>
+    <!-- ================= WELCOME / SPLASH SCREEN ================= -->
+    <section id="welcome-screen" class="fixed inset-0 z-[120] flex items-center justify-center p-6 bg-[#05020a]/85 backdrop-blur-xl">
+      <div class="relative w-72 h-72 flex items-center justify-center">
+        <div class="absolute -inset-6 rounded-full bg-[#ff2e7e]/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -inset-4 rounded-full bg-[#8b5cf6]/25 blur-3xl pointer-events-none"></div>
 
-        <div class="text-center flex flex-col items-center gap-1.5 relative">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-widest text-[#f5d0fe]">
-            ✦ Telegram Mini App • 2027
-          </div>
-          <h1 class="text-2xl font-black tracking-tight bg-gradient-to-r from-white via-[#f5d0fe] to-[#ff80b3] bg-clip-text text-transparent">
-            АУРА & БЛЁСТКИ
-          </h1>
-          <p class="text-xs text-[#e9d5ff]/80 leading-relaxed">
-            Ироничные расклады, главный оракул 2027, две игры на искры, тест-двойник и живой чат новых игроков.
-          </p>
+        <!-- Orbiting neon glass ring -->
+        <div class="orbit-ring absolute inset-2 rounded-full border border-[#e9d5ff]/35 pointer-events-none">
+          <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#fbbf24] shadow-[0_0_16px_#fbbf24]"></span>
+          <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#ff2e7e] shadow-[0_0_16px_#ff2e7e]"></span>
         </div>
 
-        <!-- Avatar Picker -->
-        <div class="flex flex-col gap-1.5 relative">
-          <label class="text-[10px] font-black uppercase tracking-wider text-[#c084fc]">Выбери знак / аватар</label>
-          <div id="welcome-avatars" class="grid grid-cols-6 gap-1.5"></div>
+        <!-- Inner liquid-glass emblem -->
+        <div class="w-36 h-36 rounded-[42px] liquid-glass-hot flex items-center justify-center text-6xl float-splash relative">
+          🪩
         </div>
 
-        <!-- Custom Nickname Input -->
-        <div class="flex flex-col gap-1.5 relative">
-          <label for="welcome-nick" class="text-[10px] font-black uppercase tracking-wider text-[#c084fc]">Придумай любой ник</label>
-          <input id="welcome-nick" type="text" maxlength="22" placeholder="Например: Бархатный_Лис"
-            class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-sm font-bold text-white placeholder-[#d8b4fe]/45 focus:outline-none focus:border-[#ff2e7e]" />
-          <div class="flex items-center justify-between text-[10px] text-[#d8b4fe]/70 px-1">
-            <span>Сохраняется локально</span>
-            <span id="welcome-nick-count">0/22</span>
-          </div>
-        </div>
-
-        <!-- Vibe Preset -->
-        <div class="flex flex-col gap-1.5 relative">
-          <label class="text-[10px] font-black uppercase tracking-wider text-[#c084fc]">Твой вайб</label>
-          <div id="welcome-vibes" class="grid grid-cols-2 gap-1.5"></div>
-        </div>
-
-        <button onclick="enterAppFromWelcome()" class="w-full py-3.5 rounded-2xl shimmer-btn text-sm font-black text-white tracking-wide relative glow-ring">
-          Войти в орбиту • +50 ✨
+        <!-- Icon-only liquid-glass enter button -->
+        <button onclick="enterAura()" aria-label="Enter" class="absolute -bottom-3 w-16 h-16 rounded-full neon-btn flex items-center justify-center text-white border border-white/35">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
         </button>
       </div>
     </section>
 
-    <!-- ================= TOP HEADER ================= -->
+    <!-- ================= HEADER ================= -->
     <header class="sticky top-0 z-30 px-3 pt-3 pb-2">
       <div class="liquid-glass rounded-[24px] px-3.5 py-2.5 flex items-center justify-between gap-2">
-        <button onclick="switchTab('profile')" class="flex items-center gap-2.5 min-w-0 text-left">
-          <div id="header-avatar" class="w-10 h-10 rounded-2xl liquid-glass-rose flex items-center justify-center text-xl shrink-0">🪩</div>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl liquid-glass-hot flex items-center justify-center text-xl shrink-0">🔮</div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span id="header-nick" class="text-xs font-black text-white truncate">Гость</span>
-              <span class="px-1.5 py-0.5 rounded-md text-[9px] font-black bg-[#a855f7]/25 text-[#e9d5ff]">TMA</span>
-            </div>
-            <div id="header-title" class="text-[10px] text-[#c084fc] truncate">Новичок орбиты</div>
+            <div class="text-xs font-black text-white tracking-wide truncate">АУРА & БЛЁСТКИ</div>
+            <div id="tma-mode-label" class="text-[10px] text-[#c084fc] truncate">Telegram Mini App</div>
           </div>
-        </button>
+        </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="openVibeModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-black text-[#f5d0fe] hover:bg-white/15">
-            📡 Аура
+          <button onclick="toggleSound()" id="sound-chip" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-black text-[#f5d0fe]">
+            🔊
           </button>
-          <div class="px-2.5 py-1.5 rounded-xl liquid-glass-rose flex items-center gap-1">
-            <span class="text-xs">✨</span>
-            <span id="header-sparks" class="text-xs font-black text-white">50</span>
+          <div class="px-3 py-1.5 rounded-xl liquid-glass-hot flex items-center gap-1">
+            <span class="text-xs">⭐</span>
+            <span id="sparks-balance" class="text-xs font-black text-white">60</span>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ================= MAIN CONTENT ================= -->
+    <!-- ================= MAIN ================= -->
     <main class="px-3 flex-1 flex flex-col gap-3.5">
 
-      <!-- TAB 1: ORACLE & 2027 -->
+      <!-- TAB 1: ORACLE (Day + 3D Tarot + 2027) -->
       <section id="tab-oracle" class="tab-panel flex flex-col gap-3.5">
-        <!-- Daily Streak & Secret Boost -->
-        <div class="liquid-glass rounded-3xl p-3.5 flex items-center justify-between gap-2.5">
-          <div>
-            <div class="text-[10px] font-black uppercase tracking-wider text-[#c084fc]">Ежедневный сундук</div>
-            <div class="text-xs font-bold text-white mt-0.5">Серия: <span id="streak-label" class="text-[#ff80b3]">1 дн.</span> • <span id="badge-count-label" class="text-[#fbbf24]">0 значков</span></div>
+        <!-- Daily Prediction -->
+        <div class="liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-widest text-[#c084fc]">Ежедневный вайб</span>
+              <h2 class="text-base font-black text-white">Предсказание на день</h2>
+            </div>
+            <span id="day-emoji" class="text-2xl">🍸</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="claimSecretBoost()" class="px-2.5 py-2 rounded-2xl bg-white/10 border border-white/15 text-[10px] font-black text-[#fbbf24]">
-              🎁 Буст
+
+          <div id="day-prediction-box" class="rounded-2xl bg-[#090414]/65 border border-white/15 p-3.5 text-xs leading-relaxed text-[#f5ecff]">
+            Нажми «Получить», чтобы открыть бесплатный прогноз на сегодня.
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-day-free" onclick="claimDailyPrediction(false)" class="py-2.5 rounded-2xl neon-btn text-xs font-black text-white">
+              Получить (бесплатно)
             </button>
-            <button id="btn-daily-claim" onclick="claimDailyStreak()" class="px-3 py-2 rounded-2xl shimmer-btn text-[11px] font-black text-white">
-              +20 ✨
+            <button onclick="claimDailyPrediction(true)" class="py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-[#f5d0fe]">
+              Обновить (10 ⭐)
             </button>
           </div>
         </div>
 
-        <!-- 3D Tarot Card -->
+        <!-- 3D Tarot -->
         <div class="liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-[#c084fc]">Гадание на картах</span>
-              <h2 class="text-base font-black text-white">Колода ночных искр</h2>
+              <span class="text-[10px] font-black uppercase tracking-widest text-[#c084fc]">Колода искр</span>
+              <h2 class="text-base font-black text-white">Гадание на картах</h2>
             </div>
             <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-[#ff2e7e]/20 border border-[#ff80b3]/40 text-[#ff80b3]">
-              15 ✨ / расклад
+              15 ⭐
             </span>
           </div>
 
-          <div class="perspective-1000 w-full h-[228px]">
-            <div id="tarot-3d" onclick="flipTarotCard()" class="tarot-3d relative w-full h-full cursor-pointer">
-              <!-- Front -->
-              <div class="tarot-face absolute inset-0 rounded-[24px] liquid-glass-rose p-5 flex flex-col items-center justify-center text-center gap-2">
+          <div class="perspective-1000 w-full h-[222px]">
+            <div id="tarot-3d" onclick="flipTarot()" class="card-3d relative w-full h-full cursor-pointer">
+              <div class="card-face absolute inset-0 rounded-[24px] liquid-glass-hot p-5 flex flex-col items-center justify-center text-center gap-2">
                 <div class="text-4xl">🃏</div>
                 <div class="text-xs font-black uppercase tracking-widest text-[#f5d0fe]">Карта закрыта</div>
-                <p class="text-[11px] text-white/80 max-w-[240px]">Нажми, чтобы перевернуть, или вытяни новый расклад за 15 искр.</p>
+                <p class="text-[11px] text-white/80 max-w-[235px]">Тапни для 3D-переворота или вытяни новый расклад за 15 искр.</p>
               </div>
-              <!-- Back (Revealed) -->
-              <div class="tarot-face tarot-back absolute inset-0 rounded-[24px] bg-gradient-to-br from-[#2b1055] via-[#15082b] to-[#3b0d38] border border-[#ff80b3]/45 p-5 flex flex-col justify-between">
+
+              <div class="card-face card-back absolute inset-0 rounded-[24px] bg-gradient-to-br from-[#2b1055] via-[#15082b] to-[#3f0d3b] border border-[#ff80b3]/45 p-5 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
                   <span id="tarot-arcana" class="text-[10px] font-black uppercase tracking-widest text-[#fbbf24]">АРКАН</span>
-                  <span id="tarot-emoji" class="text-2xl">🍸</span>
+                  <span id="tarot-emoji" class="text-2xl">👑</span>
                 </div>
                 <div>
                   <div id="tarot-title" class="text-lg font-black text-white">Король Бархата</div>
                   <p id="tarot-text" class="text-xs text-[#f3e8ff]/90 leading-relaxed mt-1"></p>
                 </div>
-                <div class="flex items-center justify-between text-[10px] text-[#e9d5ff]/80">
-                  <span id="tarot-advice">Совет: держи осанку.</span>
-                  <button onclick="event.stopPropagation(); openShareModal('tarot')" class="px-2.5 py-1 rounded-xl bg-white/15 font-black text-white">
-                    Сторис
+                <div class="flex items-center justify-between text-[10px] text-[#e9d5ff]/85">
+                  <span id="tarot-tip">Совет: держи паузу.</span>
+                  <button onclick="event.stopPropagation(); copyOracleText('tarot')" class="px-2.5 py-1 rounded-xl bg-white/15 font-black text-white">
+                    Копировать
                   </button>
                 </div>
               </div>
@@ -282,471 +262,238 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="drawTarotReading()" class="py-3 rounded-2xl shimmer-btn text-xs font-black text-white">
-              Погадать (15 ✨)
+            <button onclick="drawTarot()" class="py-3 rounded-2xl neon-btn text-xs font-black text-white">
+              Погадать (15 ⭐)
             </button>
-            <button onclick="flipTarotCard()" class="py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">
+            <button onclick="flipTarot()" class="py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">
               Перевернуть 3D
             </button>
           </div>
         </div>
 
         <!-- Main 2027 Oracle -->
-        <div class="liquid-glass-rose rounded-[28px] p-4 flex flex-col gap-3">
+        <div class="liquid-glass-hot rounded-[28px] p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-[#fbbf24]">Главный оракул</span>
+              <span class="text-[10px] font-black uppercase tracking-widest text-[#fbbf24]">Главное пророчество</span>
               <h2 class="text-base font-black text-white">Предсказание на 2027 год</h2>
             </div>
             <span class="text-2xl">👑</span>
           </div>
 
-          <div id="oracle-2027-box" class="rounded-2xl bg-[#090414]/65 border border-white/15 p-3.5 text-xs leading-relaxed text-[#f5ecff]">
-            Нажми кнопку ниже, чтобы открыть главный прогноз на 2027 год (30 искр).
+          <div id="oracle-2027-box" class="rounded-2xl bg-[#090414]/70 border border-white/15 p-4 text-xs leading-relaxed text-[#f5ecff]">
+            Открой главный расклад на 2027 год за 30 искр — узнай, какой сюжет ждёт твою орбиту.
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="unlock2027Prophecy()" class="py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white">
-              Открыть 2027 (30 ✨)
+            <button onclick="unlock2027()" class="py-3 rounded-2xl neon-btn text-xs font-black text-white">
+              Открыть 2027 (30 ⭐)
             </button>
-            <button onclick="openShareModal('2027')" class="py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">
-              Карточка 2027
+            <button onclick="share2027()" class="py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">
+              Поделиться
             </button>
           </div>
         </div>
 
-        <!-- Reading History -->
+        <!-- Short History -->
         <div class="liquid-glass rounded-3xl p-3.5 flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <h3 class="text-[11px] font-black uppercase tracking-wider text-[#c084fc]">История раскладов</h3>
-            <span id="history-badge" class="text-[10px] text-[#d8b4fe]/75">0</span>
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#c084fc]">Недавние расклады</span>
+            <span id="history-count" class="text-[10px] text-[#d8b4fe]/75">0</span>
           </div>
           <div id="history-list" class="flex flex-col gap-1.5 max-h-36 overflow-y-auto custom-scroll"></div>
         </div>
       </section>
 
-      <!-- TAB 2: TWO MINI-GAMES -->
+      <!-- TAB 2: 5 MINI-GAMES -->
       <section id="tab-games" class="tab-panel hidden flex flex-col gap-3.5">
-        <div class="grid grid-cols-2 gap-2">
-          <button id="sub-game-catch" onclick="selectGame('catch')" class="py-3 rounded-2xl shimmer-btn text-xs font-black text-white">
-            ⚡ Успей схватить
-          </button>
-          <button id="sub-game-rhythm" onclick="selectGame('rhythm')" class="py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-[#e9d5ff]">
-            🎶 Неоновый ритм
-          </button>
+        <div class="liquid-glass rounded-3xl p-2.5 flex gap-1.5 overflow-x-auto">
+          <button data-g="1" onclick="pickGame(1)" class="g-pill px-3 py-2 rounded-2xl text-[11px] font-black whitespace-nowrap neon-btn text-white">1. Успей схватить за писю</button>
+          <button data-g="2" onclick="pickGame(2)" class="g-pill px-3 py-2 rounded-2xl text-[11px] font-bold whitespace-nowrap bg-white/10 text-[#e9d5ff]">2. Ловец блёсток</button>
+          <button data-g="3" onclick="pickGame(3)" class="g-pill px-3 py-2 rounded-2xl text-[11px] font-bold whitespace-nowrap bg-white/10 text-[#e9d5ff]">3. Синхронный пульс</button>
+          <button data-g="4" onclick="pickGame(4)" class="g-pill px-3 py-2 rounded-2xl text-[11px] font-bold whitespace-nowrap bg-white/10 text-[#e9d5ff]">4. Рулетка крашей</button>
+          <button data-g="5" onclick="pickGame(5)" class="g-pill px-3 py-2 rounded-2xl text-[11px] font-bold whitespace-nowrap bg-white/10 text-[#e9d5ff]">5. Магнит харизмы</button>
         </div>
 
-        <!-- GAME 1: Успей схватить -->
-        <div id="panel-game-catch" class="liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
+        <!-- GAME 1: Успей схватить за писю -->
+        <div id="game-1" class="game-panel liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-sm font-black text-white">Успей схватить</h2>
-              <p class="text-[11px] text-[#d8b4fe]/80">Лови 🍑, 💋, 👑, 🍸 — избегай 🧊</p>
+              <h2 class="text-sm font-black text-white">Успей схватить за писю</h2>
+              <p class="text-[11px] text-[#d8b4fe]/80">Лови прыгающие цели, копи комбо и искры</p>
             </div>
-            <div class="text-right">
-              <div class="text-xs font-black text-[#ff80b3]">⏱ <span id="catch-time">20</span>с</div>
-              <div class="text-[11px] font-bold text-white">+<span id="catch-earned">0</span> ✨</div>
+            <div class="text-right text-xs font-black">
+              <div class="text-[#ff80b3]">⏱ <span id="g1-time">18</span>с</div>
+              <div class="text-[#fbbf24]">+<span id="g1-pts">0</span> ⭐</div>
             </div>
           </div>
-
-          <div class="flex items-center justify-between text-[11px] px-3 py-1.5 rounded-2xl bg-white/5 border border-white/10">
-            <span>Комбо: <b id="catch-combo" class="text-[#c084fc]">x1</b></span>
-            <span>Рекорд: <b id="catch-best" class="text-[#fbbf24]">0</b></span>
+          <div class="flex justify-between text-[11px] px-3 py-1.5 rounded-2xl bg-white/5 border border-white/10">
+            <span>Комбо: <b id="g1-combo" class="text-[#c084fc]">x1</b></span>
+            <span>Рекорд: <b id="g1-best" class="text-[#fbbf24]">0</b></span>
           </div>
-
-          <div id="catch-arena" class="relative h-[290px] rounded-2xl bg-gradient-to-b from-[#230c47] via-[#0d051c] to-[#06030c] border border-[#ff2e7e]/35 overflow-hidden select-none">
-            <div id="catch-overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#05030a]/75 backdrop-blur-sm p-4 text-center">
-              <div class="text-3xl">⚡</div>
-              <div class="text-sm font-black text-white">Реакция на максимуме</div>
-              <p class="text-[11px] text-[#e9d5ff]/80">Каждая цель приносит искры, серия повышает множитель.</p>
-              <button onclick="startCatchGame()" class="px-5 py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white">
-                Старт раунда
-              </button>
+          <div id="g1-arena" class="relative h-[290px] rounded-2xl bg-gradient-to-b from-[#290d54] via-[#0e051f] to-[#06020d] border border-[#ff2e7e]/35 overflow-hidden select-none">
+            <div id="g1-overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#05020a]/75 backdrop-blur-sm p-4 text-center">
+              <div class="text-3xl">🍆</div>
+              <div class="text-sm font-black text-white">Реакция на пределе</div>
+              <p class="text-[11px] text-[#e9d5ff]/80">Тапай по прыгающим целям до сирены. Избегай 🧊.</p>
+              <button onclick="startGame1()" class="px-5 py-2.5 rounded-2xl neon-btn text-xs font-black text-white">Старт</button>
             </div>
           </div>
         </div>
 
-        <!-- GAME 2: Неоновый ритм (Precision Tap-Orb Rush) -->
-        <div id="panel-game-rhythm" class="hidden liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
+        <!-- GAME 2: Ловец блёсток -->
+        <div id="game-2" class="game-panel hidden liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-sm font-black text-white">Неоновый ритм</h2>
-              <p class="text-[11px] text-[#d8b4fe]/80">Тапай по сфере, когда кольцо в зелёной зоне</p>
+              <h2 class="text-sm font-black text-white">Ловец блёсток</h2>
+              <p class="text-[11px] text-[#d8b4fe]/80">Лови ✨, 💎, 👑 — пропускай 🪨 пустышки</p>
             </div>
-            <div class="text-right">
-              <div class="text-xs font-black text-[#c084fc]">⏱ <span id="rhythm-time">22</span>с</div>
-              <div class="text-[11px] font-bold text-white">+<span id="rhythm-earned">0</span> ✨</div>
+            <div class="text-right text-xs font-black">
+              <div class="text-[#c084fc]">⏱ <span id="g2-time">18</span>с</div>
+              <div class="text-[#fbbf24]">+<span id="g2-pts">0</span> ⭐</div>
             </div>
           </div>
-
-          <div class="flex items-center justify-between text-[11px] px-3 py-1.5 rounded-2xl bg-white/5 border border-white/10">
-            <span>Точность: <b id="rhythm-streak" class="text-[#ff80b3]">0</b></span>
-            <span>Рекорд: <b id="rhythm-best" class="text-[#fbbf24]">0</b></span>
+          <div class="flex justify-between text-[11px] px-3 py-1.5 rounded-2xl bg-white/5 border border-white/10">
+            <span>Поймано: <b id="g2-caught" class="text-[#ff80b3]">0</b></span>
+            <span>Рекорд: <b id="g2-best" class="text-[#fbbf24]">0</b></span>
           </div>
-
-          <div class="relative h-[290px] rounded-2xl bg-gradient-to-b from-[#1a0b38] via-[#0c051a] to-[#06030c] border border-[#a855f7]/40 flex flex-col items-center justify-center gap-4 overflow-hidden select-none">
-            <button id="rhythm-orb" onclick="hitRhythmOrb()" class="relative w-32 h-32 rounded-full liquid-glass-rose flex flex-col items-center justify-center active:scale-95 transition">
-              <span id="rhythm-ring" class="absolute inset-0 rounded-full border-4 border-[#c084fc] transition-transform duration-75" style="transform: scale(1.75);"></span>
-              <span class="text-2xl">🪩</span>
-              <span id="rhythm-hint" class="text-[10px] font-black uppercase tracking-wider text-white mt-1">ТАП!</span>
-            </button>
-            <div id="rhythm-verdict" class="text-xs font-black text-[#fbbf24] h-4"></div>
-
-            <div id="rhythm-overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#05030a]/75 backdrop-blur-sm p-4 text-center">
-              <div class="text-3xl">🎶</div>
-              <div class="text-sm font-black text-white">Ритм-орбита</div>
-              <p class="text-[11px] text-[#e9d5ff]/80">Идеальное попадание даёт до +8 ✨ и прокачивает серию.</p>
-              <button onclick="startRhythmGame()" class="px-5 py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white">
-                Начать ритм
-              </button>
+          <div id="g2-arena" class="relative h-[290px] rounded-2xl bg-gradient-to-b from-[#1a0b3a] via-[#0b0419] to-[#05020b] border border-[#a855f7]/35 overflow-hidden select-none">
+            <div id="g2-overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#05020a]/75 backdrop-blur-sm p-4 text-center">
+              <div class="text-3xl">✨</div>
+              <div class="text-sm font-black text-white">Звёздный дождь</div>
+              <button onclick="startGame2()" class="px-5 py-2.5 rounded-2xl neon-btn text-xs font-black text-white">Ловить</button>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- TAB 3: TWIN FINDER TEST -->
-      <section id="tab-twin" class="tab-panel hidden flex flex-col gap-3.5">
-        <div class="liquid-glass rounded-[28px] p-4 flex flex-col gap-3.5">
+        <!-- GAME 3: Синхронный пульс -->
+        <div id="game-3" class="game-panel hidden liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-[#c084fc]">Совместимость</span>
-              <h2 class="text-base font-black text-white">Тест-двойник</h2>
+              <h2 class="text-sm font-black text-white">Синхронный пульс</h2>
+              <p class="text-[11px] text-[#d8b4fe]/80">Останови бегунок в неоновой зоне</p>
             </div>
-            <span id="twin-step-label" class="text-xs font-black text-[#ff80b3]">1/4</span>
+            <div class="text-right text-xs font-black">
+              <div class="text-[#ff80b3]">Раунд <span id="g3-round">0</span>/5</div>
+              <div class="text-[#fbbf24]">+<span id="g3-pts">0</span> ⭐</div>
+            </div>
           </div>
-
-          <div id="twin-quiz-box" class="flex flex-col gap-3"></div>
-
-          <div id="twin-result-box" class="hidden flex-col gap-3">
-            <div class="liquid-glass-rose rounded-2xl p-4 flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <span id="twin-avatar" class="text-3xl">🦊</span>
-                  <div>
-                    <div id="twin-name" class="text-sm font-black text-white"></div>
-                    <div id="twin-archetype" class="text-[11px] text-[#f5d0fe]"></div>
-                  </div>
-                </div>
-                <span id="twin-match" class="px-2.5 py-1 rounded-full text-xs font-black bg-white/15 text-[#fbbf24]">96%</span>
-              </div>
-              <p id="twin-roast" class="text-xs text-white/90 leading-relaxed"></p>
+          <div class="h-[240px] rounded-2xl bg-[#090414]/80 border border-white/15 p-5 flex flex-col items-center justify-center gap-6">
+            <div class="relative w-full h-12 rounded-full bg-white/10 border border-white/20 overflow-hidden">
+              <div class="absolute top-0 bottom-0 left-[38%] w-[24%] bg-gradient-to-r from-[#a855f7]/45 via-[#34d399]/55 to-[#ff2e7e]/45 border-x border-emerald-300/80"></div>
+              <div id="g3-marker" class="absolute top-1 bottom-1 w-3 rounded-full bg-white shadow-[0_0_14px_#fff]" style="left:4%;"></div>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="openTwinDM()" class="py-3 rounded-2xl shimmer-btn text-xs font-black text-white">
-                Написать двойнику 💬
-              </button>
-              <button onclick="resetTwinQuiz()" class="py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">
-                Пройти заново
-              </button>
+            <div id="g3-status" class="text-xs font-black text-[#f5d0fe]">Нажми «Пульс» в зелёном коридоре</div>
+            <div class="flex gap-2">
+              <button onclick="startGame3()" class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">Новый сет</button>
+              <button onclick="hitGame3()" class="px-6 py-2.5 rounded-2xl neon-btn text-xs font-black text-white">Пульс!</button>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- TAB 4: CHATS & NEWCOMER LEADERBOARD -->
-      <section id="tab-social" class="tab-panel hidden flex flex-col gap-3.5">
-        <div class="grid grid-cols-2 gap-2">
-          <button id="sub-social-chats" onclick="selectSocialMode('chats')" class="py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white">
-            💬 Переписки
-          </button>
-          <button id="sub-social-rating" onclick="selectSocialMode('rating')" class="py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-[#e9d5ff]">
-            🏆 Новички
-          </button>
-        </div>
-
-        <!-- CHATS VIEW (Empty initial state, zero pre-filled messages) -->
-        <div id="social-chats-view" class="flex flex-col gap-3">
-          <div id="dm-roster-box" class="flex flex-col gap-2">
-            <div class="liquid-glass rounded-3xl p-3.5 flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-sm font-black text-white">Личные диалоги</h2>
-                <p class="text-[11px] text-[#d8b4fe]/80">Список пуст до старта — выбери игрока ниже</p>
-              </div>
-              <button onclick="shuffleNewcomers()" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-black text-[#f5d0fe]">
-                Обновить
-              </button>
-            </div>
-
-            <!-- Active threads (only threads where user opened/messaged) -->
-            <div id="dm-active-threads" class="flex flex-col gap-2"></div>
-
-            <!-- Roster to start a chat -->
-            <div class="text-[10px] font-black uppercase tracking-wider text-[#c084fc] px-1 pt-1">Новые игроки орбиты</div>
-            <div id="dm-newcomers-list" class="flex flex-col gap-2"></div>
-          </div>
-
-          <!-- Thread Conversation -->
-          <div id="dm-room" class="hidden liquid-glass rounded-[28px] overflow-hidden flex flex-col h-[490px]">
-            <div class="px-3.5 py-3 bg-white/5 border-b border-white/10 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <button onclick="closeDMRoom()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-black">←</button>
-                <span id="dm-room-avatar" class="text-xl">🪩</span>
-                <div class="min-w-0">
-                  <div id="dm-room-name" class="text-xs font-black text-white truncate"></div>
-                  <div id="dm-room-meta" class="text-[10px] text-[#c084fc] truncate">новый игрок</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="giftSparksInRoom()" class="px-2 py-1.5 rounded-xl bg-[#ff2e7e]/25 border border-[#ff80b3]/40 text-[10px] font-black text-white">
-                  +5 ✨
-                </button>
-                <button onclick="clearCurrentThread()" class="px-2 py-1.5 rounded-xl bg-white/10 text-[10px] font-bold text-[#e9d5ff]">
-                  Удалить
-                </button>
-              </div>
-            </div>
-
-            <div id="dm-messages" class="flex-1 p-3.5 overflow-y-auto custom-scroll flex flex-col gap-2"></div>
-
-            <form onsubmit="sendDM(event)" class="p-2.5 flex items-center gap-2 border-t border-white/10 bg-[#07040f]/65">
-              <input id="dm-input" type="text" maxlength="240" placeholder="Написать сообщение..."
-                class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs text-white placeholder-[#d8b4fe]/45 focus:outline-none focus:border-[#ff2e7e]" />
-              <button type="submit" class="px-4 py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white">➤</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- NEWCOMER-ONLY LEADERBOARD -->
-        <div id="social-rating-view" class="hidden flex flex-col gap-2.5">
-          <div class="liquid-glass-rose rounded-3xl p-4 flex items-center justify-between">
+        <!-- GAME 4: Рулетка крашей -->
+        <div id="game-4" class="game-panel hidden liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
             <div>
-              <div class="text-[10px] font-black uppercase tracking-widest text-[#fbbf24]">Свежий набор</div>
-              <h2 class="text-sm font-black text-white">Рейтинг только из новых игроков</h2>
+              <h2 class="text-sm font-black text-white">Рулетка крашей</h2>
+              <p class="text-[11px] text-[#d8b4fe]/80">Ставка 10 ⭐ • множители до x4</p>
             </div>
-            <div class="text-right">
-              <div id="rating-pos" class="text-lg font-black text-white">#1</div>
-              <div class="text-[10px] text-[#f5d0fe]">твоё место</div>
-            </div>
+            <span class="text-2xl">🎡</span>
           </div>
-          <div id="rating-list" class="flex flex-col gap-2"></div>
-        </div>
-      </section>
-
-      <!-- TAB 5: PROFILE & BADGES -->
-      <section id="tab-profile" class="tab-panel hidden flex flex-col gap-3.5">
-        <div class="liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
-          <div class="flex items-center gap-3">
-            <div id="profile-avatar" class="w-14 h-14 rounded-2xl liquid-glass-rose flex items-center justify-center text-3xl">🪩</div>
-            <div class="min-w-0 flex-1">
-              <div id="profile-nick" class="text-base font-black text-white truncate">Гость</div>
-              <div id="profile-vibe" class="text-xs text-[#c084fc]">Космический флирт</div>
+          <div class="h-[240px] rounded-2xl bg-[#090414]/80 border border-white/15 p-5 flex flex-col items-center justify-center gap-4 text-center">
+            <div id="g4-wheel" class="w-28 h-28 rounded-full liquid-glass-hot flex flex-col items-center justify-center border-2 border-[#fbbf24]/60">
+              <span id="g4-mult" class="text-2xl font-black text-white">x1.5</span>
+              <span class="text-[10px] text-[#fde68a]">КРАШ-СЛОТ</span>
             </div>
-          </div>
-
-          <div class="flex gap-2">
-            <input id="profile-nick-input" type="text" maxlength="22" placeholder="Новый ник"
-              class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-[#ff2e7e]" />
-            <button onclick="updateNicknameFromProfile()" class="px-4 py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white">
-              Сохранить
+            <div id="g4-msg" class="text-xs font-bold text-[#e9d5ff]">Крути слот за 10 ⭐ и забирай искры.</div>
+            <button onclick="spinGame4()" class="px-6 py-3 rounded-2xl neon-btn text-xs font-black text-white">
+              Крутить (10 ⭐)
             </button>
           </div>
-
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
-              <div id="stat-sparks" class="text-sm font-black text-[#ff80b3]">50</div>
-              <div class="text-[10px] text-[#d8b4fe]/75">Искр</div>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
-              <div id="stat-readings" class="text-sm font-black text-white">0</div>
-              <div class="text-[10px] text-[#d8b4fe]/75">Раскладов</div>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
-              <div id="stat-games" class="text-sm font-black text-[#fbbf24]">0</div>
-              <div class="text-[10px] text-[#d8b4fe]/75">Игр</div>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <span class="text-xs font-bold text-white">Звуковые переливы</span>
-            <button id="btn-sound-toggle" onclick="toggleSound()" class="px-3 py-1 rounded-xl bg-[#a855f7]/30 text-xs font-black text-white">ВКЛ</button>
-          </div>
         </div>
 
-        <div class="liquid-glass rounded-3xl p-4 flex flex-col gap-2.5">
-          <div class="text-[10px] font-black uppercase tracking-wider text-[#c084fc]">Достижения и значки</div>
-          <div id="badges-grid" class="grid grid-cols-2 gap-2"></div>
+        <!-- GAME 5: Магнит харизмы -->
+        <div id="game-5" class="game-panel hidden liquid-glass rounded-[28px] p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-white">Магнит харизмы</h2>
+              <p class="text-[11px] text-[#d8b4fe]/80">Открывай пары одинаковых символов</p>
+            </div>
+            <div class="text-right text-xs font-black">
+              <div class="text-[#c084fc]">Ходы: <span id="g5-moves">0</span></div>
+              <div class="text-[#fbbf24]">Пары: <span id="g5-pairs">0</span>/4</div>
+            </div>
+          </div>
+          <div id="g5-grid" class="grid grid-cols-4 gap-2.5"></div>
+          <button onclick="initGame5()" class="w-full py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">
+            Перемешать поле
+          </button>
         </div>
       </section>
     </main>
 
-    <!-- ================= BOTTOM NAVIGATION ================= -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 px-2 pb-2.5 pt-1.5 liquid-glass rounded-t-[26px] border-b-0 border-x-0">
-      <div class="grid grid-cols-5 gap-1">
-        <button data-nav="oracle" onclick="switchTab('oracle')" class="nav-tab py-2 rounded-2xl flex flex-col items-center gap-0.5 bg-white/15 text-white">
-          <span class="text-base">🔮</span>
-          <span class="text-[9px] font-black">Оракул</span>
+    <!-- ================= BOTTOM NAV ================= -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 px-3 pb-3 pt-2 liquid-glass rounded-t-[26px] border-b-0 border-x-0">
+      <div class="grid grid-cols-2 gap-2">
+        <button id="nav-oracle" onclick="switchTab('oracle')" class="py-2.5 rounded-2xl bg-white/15 text-white text-xs font-black flex items-center justify-center gap-1.5">
+          <span>🔮</span> Оракул
         </button>
-        <button data-nav="games" onclick="switchTab('games')" class="nav-tab py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[#c084fc]">
-          <span class="text-base">⚡</span>
-          <span class="text-[9px] font-bold">Игры</span>
-        </button>
-        <button data-nav="twin" onclick="switchTab('twin')" class="nav-tab py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[#c084fc]">
-          <span class="text-base">🪞</span>
-          <span class="text-[9px] font-bold">Двойник</span>
-        </button>
-        <button data-nav="social" onclick="switchTab('social')" class="nav-tab py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[#c084fc]">
-          <span class="text-base">💬</span>
-          <span class="text-[9px] font-bold">Чат и топ</span>
-        </button>
-        <button data-nav="profile" onclick="switchTab('profile')" class="nav-tab py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[#c084fc]">
-          <span class="text-base">👑</span>
-          <span class="text-[9px] font-bold">Профиль</span>
+        <button id="nav-games" onclick="switchTab('games')" class="py-2.5 rounded-2xl text-[#c084fc] text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>⚡</span> 5 Игр
         </button>
       </div>
     </nav>
   </div>
 
-  <!-- ================= SHARE MODAL ================= -->
-  <div id="share-modal" class="hidden fixed inset-0 z-[135] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-[360px] liquid-glass rounded-[28px] p-5 flex flex-col gap-3.5">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-black uppercase tracking-wider text-[#c084fc]">Карточка для сторис</span>
-        <button onclick="closeShareModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-black">✕</button>
-      </div>
-      <canvas id="share-canvas" width="320" height="190" class="w-full rounded-2xl border border-white/15"></canvas>
-      <div id="share-text-box" class="rounded-2xl bg-[#090414]/70 border border-white/10 p-3 text-xs text-[#f5ecff]"></div>
-      <button onclick="copyShareText()" class="w-full py-3 rounded-2xl shimmer-btn text-xs font-black text-white">
-        Скопировать текст
-      </button>
-    </div>
-  </div>
-
-  <!-- ================= VIBE CHECK MODAL ================= -->
-  <div id="vibe-modal" class="hidden fixed inset-0 z-[135] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-[360px] liquid-glass rounded-[28px] p-5 flex flex-col gap-3.5">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-black uppercase tracking-wider text-[#ff80b3]">Дневной сканер ауры</span>
-        <button onclick="closeVibeModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-black">✕</button>
-      </div>
-      <div id="vibe-bars" class="flex flex-col gap-2.5 text-xs"></div>
-      <button onclick="closeVibeModal()" class="w-full py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-white">
-        Закрыть
-      </button>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = 'aura_sparkles_tma_v3';
+    const STORAGE_KEY = 'aura_sparkles_clean_v1';
 
-    // Telegram WebApp SDK safe init
+    // Telegram WebApp safe init
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       try {
         tg.ready();
         tg.expand();
         tg.setHeaderColor('#090414');
-        tg.setBackgroundColor('#05030a');
+        tg.setBackgroundColor('#05020a');
+        document.getElementById('tma-mode-label').textContent = 'Telegram Mini App • Active';
       } catch (e) {}
     }
 
-    const AVATARS = ['🪩', '🍸', '👑', '🦊', '🦇', '🌹'];
-    const VIBES = ['Космический флирт', 'Драма & Софиты', 'Ночной лис', 'Бархатный босс'];
-
-    const TAROT_CARDS = [
-      { arcana: 'АРКАН I', emoji: '🍸', title: 'Король Бархата', text: 'Твоя подача сегодня сносит крышу даже тем, кто пришёл просто попить воды.', advice: 'Не сбавляй темп.' },
-      { arcana: 'АРКАН IV', emoji: '🦊', title: 'Лис в Софитах', text: 'Кто-то смотрит на тебя дольше положенного — сделай вид, что не заметил.', advice: 'Держи паузу.' },
-      { arcana: 'АРКАН VII', emoji: '💋', title: 'Дерзкий Комплимент', text: 'Одна фраза в личке откроет дверь туда, куда обычно пускают по списку.', advice: 'Пиши первым.' },
-      { arcana: 'АРКАН XII', emoji: '🪩', title: 'Зеркальный Шар', text: 'Не трать искры на скучных: твоя валюта — харизма и точный тайминг.', advice: 'Выбирай лучшее.' },
-      { arcana: 'АРКАН XVIII', emoji: '🦇', title: 'Полночный Люкс', text: 'После полуночи интуиция подскажет идеальный повод для спонтанного вечера.', advice: 'Доверься вайбу.' }
+    const DAY_PREDICTIONS = [
+      { emoji: '🍸', text: 'Сегодня твоя подача работает без слов: один точный взгляд соберёт больше внимания, чем целый монолог.' },
+      { emoji: '🔥', text: 'День для смелых решений — не соглашайся на половинчатый вайб, если внутри просит фейерверка.' },
+      { emoji: '🦊', text: 'Лёгкая ирония откроет нужную дверь. Вечером жди комплимент от того, кто давно присматривается.' },
+      { emoji: '🪩', text: 'Энергия зашкаливает: загляни в игры за искрами и позволь себе каприз без чувства вины.' }
     ];
 
-    const ORACLE_2027 = [
-      '2027 год сделает тебя главным сюрпризом любого вечера: бывшие начнут лайкать сторис, а новые знакомства окажутся с характером.',
-      'В 2027-м твоя аура выйдет на максимум — меньше оправданий, больше красивых выходов, смелых признаний и щедрых совпадений.',
-      'Главный сюжет 2027 года: неожиданный комплимент в начале весны перерастёт в историю, которую захочется пересказывать.'
+    const TAROT_DECK = [
+      { arcana: 'АРКАН I', emoji: '👑', title: 'Король Бархата', text: 'Ты задаёшь правила комнаты. Сегодня никто не спорит с твоим вкусом и таймингом.', tip: 'Держи осанку.' },
+      { arcana: 'АРКАН III', emoji: '💋', title: 'Дерзкий Сигнал', text: 'Неожиданный флирт окажется громче любого будильника. Отвечай с улыбкой.', tip: 'Не тяни паузу.' },
+      { arcana: 'АРКАН VII', emoji: '⚡', title: 'Молния Вайба', text: 'Реакция решает всё: успеешь поймать момент — получишь бонус и в жизни, и в искрах.', tip: 'Действуй первым.' },
+      { arcana: 'АРКАН XIV', emoji: '🍸', title: 'Ночной Коктейль', text: 'Смешай уверенность, сарказм и каплю тайны — рецепт сработает безотказно.', tip: 'Меньше лишнего.' },
+      { arcana: 'АРКАН XIX', emoji: '🌟', title: 'Софит Орбиты', text: 'Твоя карта указывает на главный кадр вечера: камера любит тех, кто не боится блеска.', tip: 'Сияй.' }
     ];
 
-    const TWIN_QUESTIONS = [
-      {
-        q: 'Как ты заходишь в комнату, где никого не знаешь?',
-        opts: [
-          { label: 'С лёгкой ухмылкой и взглядом на бар', v: 0 },
-          { label: 'С эффектным опозданием и шуткой', v: 1 },
-          { label: 'Тихо, но так, что замечают все', v: 2 }
-        ]
-      },
-      {
-        q: 'Идеальный вечер для тебя — это...',
-        opts: [
-          { label: 'Неон, музыка и долгий флирт', v: 0 },
-          { label: 'Коктейль, ирония и сплетни', v: 1 },
-          { label: 'Ночной разговор в личке до утра', v: 2 }
-        ]
-      },
-      {
-        q: 'Твоя главная суперсила?',
-        opts: [
-          { label: 'Мгновенная реакция', v: 1 },
-          { label: 'Тонкий сарказм', v: 2 },
-          { label: 'Магнитная харизма', v: 0 }
-        ]
-      },
-      {
-        q: 'Что ты выберешь в 2027 году?',
-        opts: [
-          { label: 'Роман с приключениями', v: 0 },
-          { label: 'Корону и аплодисменты', v: 1 },
-          { label: 'Тайного фаворита', v: 2 }
-        ]
-      }
+    const PROPHECIES_2027 = [
+      '2027 год сделает тебя главным сюрпризом сезона: бывшие начнут листать архивы, а новые знакомства окажутся с характером, стилем и щедрыми жестами.',
+      'В 2027-м твоя аура выйдет на максимум: меньше компромиссов, больше красивых выходов, смелых признаний и моментов, от которых перехватывает дыхание.',
+      'Главный сюжет 2027 года: спонтанная встреча весной перевернёт планы на лето и подарит историю, которую захочется пересказывать.'
     ];
-
-    const BADGES = [
-      { id: 'first_card', name: 'Первый расклад', desc: 'Вытяни карту таро' },
-      { id: 'gamer', name: 'Ловкий игрок', desc: 'Сыграй любой раунд' },
-      { id: 'twin_found', name: 'Нашёл двойника', desc: 'Пройди тест совместимости' },
-      { id: 'chatter', name: 'Душа орбиты', desc: 'Отправь сообщение в ЛС' }
-    ];
-
-    function makeNewcomers(shift = 0) {
-      const names = ['Астра_07', 'Вельвет_X', 'Софит_Vibe', 'Неон_Night', 'Кристалл_Lux', 'Бархат_Echo'];
-      const roles = ['Ночной флирт', 'Драма & стиль', 'Острый язык', 'Барный магнит', 'Тёмный глитч', 'Золотой вайб'];
-      const roasts = [
-        'Одинаково опасно оставлять вас вдвоём у плейлиста.',
-        'Ваш сарказм работает точнее любого радара.',
-        'Оба знаете цену красивому появлению.',
-        'Совпадение по уровню дерзости — почти аномальное.',
-        'Умеете флиртовать так, что собеседник забывает слова.',
-        'Редкий дуэт: блеск снаружи, стратегия внутри.'
-      ];
-      return names.map((name, i) => ({
-        id: `fresh_${i}`,
-        name,
-        avatar: AVATARS[(i + shift) % AVATARS.length],
-        role: roles[(i + shift) % roles.length],
-        roast: roasts[(i + shift) % roasts.length],
-        joinedLabel: `новичок • ${2 + i * 4} мин назад`,
-        sparks: 55 + ((5 - i) * 16) + ((shift * 7) % 21),
-        vibe: 84 + ((i * 3 + shift) % 14)
-      }));
-    }
 
     function defaultState() {
-      const roster = makeNewcomers(Math.floor(Math.random() * 6));
       return {
-        welcomed: false,
-        nickname: '',
-        avatar: '🪩',
-        vibe: VIBES[0],
-        sparks: 50,
-        streak: 1,
-        lastDaily: '',
-        lastBoost: '',
+        entered: false,
+        sparks: 60,
         sound: true,
-        readingsCount: 0,
-        gamesCount: 0,
-        bestCatch: 0,
-        bestRhythm: 0,
-        currentCard: TAROT_CARDS[0],
+        lastDayDate: '',
+        dayPrediction: null,
+        currentCard: TAROT_DECK[0],
         cardFlipped: false,
         prophecy2027: '',
         history: [],
-        roster,
-        twinId: null,
-        twinMatch: 0,
-        badges: [],
-        threads: {}, // Empty initially — zero example/pre-filled chats
-        activeThreadId: null
+        best1: 0,
+        best2: 0
       };
     }
 
@@ -756,21 +503,17 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const p = JSON.parse(raw);
-        return { ...defaultState(), ...p, threads: p.threads || {} };
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
       } catch {
         return defaultState();
       }
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function playChime(freq = 720, dur = 0.11, type = 'sine') {
+    function beep(freq = 720, dur = 0.09, type = 'sine') {
       if (!state.sound) return;
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -787,30 +530,30 @@
       } catch {}
     }
 
-    function showToast(msg) {
+    function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('opacity-0');
       el.classList.add('opacity-100');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => {
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, 2200);
+      }, 2100);
     }
 
-    function burstConfetti(count = 24) {
+    function confetti(count = 24) {
       const layer = document.getElementById('confetti-layer');
-      const colors = ['#ff2e7e', '#a855f7', '#fbbf24', '#f5d0fe', '#38bdf8'];
+      const colors = ['#ff2e7e', '#a855f7', '#fbbf24', '#f5d0fe', '#34d399'];
       for (let i = 0; i < count; i++) {
         const d = document.createElement('div');
-        const size = 6 + Math.random() * 7;
+        const w = 6 + Math.random() * 7;
         d.style.cssText = `
           position:absolute;top:-12px;left:${Math.random() * 100}%;
-          width:${size}px;height:${size * 0.65}px;border-radius:3px;
+          width:${w}px;height:${w * 0.65}px;border-radius:3px;
           background:${colors[i % colors.length]};
           transform:rotate(${Math.random() * 360}deg);
-          transition:transform ${1.1 + Math.random() * 0.9}s cubic-bezier(.2,.8,.3,1), top ${1.1 + Math.random() * 0.9}s linear, opacity 1.4s ease;
+          transition:transform ${1.1 + Math.random() * 0.8}s ease, top ${1.1 + Math.random() * 0.8}s linear, opacity 1.3s ease;
         `;
         layer.appendChild(d);
         requestAnimationFrame(() => {
@@ -818,212 +561,197 @@
           d.style.transform = `rotate(${Math.random() * 720}deg)`;
           d.style.opacity = '0';
         });
-        setTimeout(() => d.remove(), 2100);
-      }
-    }
-
-    function unlockBadge(id) {
-      if (!state.badges.includes(id)) {
-        state.badges.push(id);
-        const b = BADGES.find(x => x.id === id);
-        if (b) showToast(`Значок: ${b.name} 🏅`);
+        setTimeout(() => d.remove(), 2000);
       }
     }
 
     // Starfield
-    (function initStarfield() {
+    (function starfield() {
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
-      let stars = [];
-
+      let pts = [];
       function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        stars = Array.from({ length: 85 }, () => ({
+        pts = Array.from({ length: 85 }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
           r: 0.5 + Math.random() * 1.8,
-          a: 0.25 + Math.random() * 0.75,
-          s: 0.004 + Math.random() * 0.015
+          a: Math.random() * Math.PI * 2,
+          s: 0.005 + Math.random() * 0.015
         }));
       }
-
-      function draw() {
+      function loop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const st of stars) {
-          st.a += st.s;
-          const alpha = 0.25 + Math.abs(Math.sin(st.a)) * 0.75;
+        for (const p of pts) {
+          p.a += p.s;
+          const alpha = 0.25 + Math.abs(Math.sin(p.a)) * 0.75;
           ctx.fillStyle = `rgba(245, 208, 254, ${alpha.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
         }
-        requestAnimationFrame(draw);
+        requestAnimationFrame(loop);
       }
-
       window.addEventListener('resize', resize);
       resize();
-      draw();
+      loop();
     })();
 
-    // Welcome screen
-    function renderWelcome() {
-      const screen = document.getElementById('welcome-screen');
-      if (state.welcomed && state.nickname) {
-        screen.classList.add('hidden');
-        return;
-      }
-      screen.classList.remove('hidden');
-
-      const avWrap = document.getElementById('welcome-avatars');
-      avWrap.innerHTML = AVATARS.map(av => `
-        <button type="button" onclick="pickWelcomeAvatar('${av}')"
-          class="py-2 rounded-xl text-xl border transition ${state.avatar === av ? 'liquid-glass-rose scale-105' : 'bg-white/5 border-white/10'}">${av}</button>
-      `).join('');
-
-      const vibeWrap = document.getElementById('welcome-vibes');
-      vibeWrap.innerHTML = VIBES.map(v => `
-        <button type="button" onclick="pickWelcomeVibe('${v}')"
-          class="px-2.5 py-2 rounded-xl text-[11px] font-bold border text-left truncate transition ${state.vibe === v ? 'liquid-glass-rose text-white' : 'bg-white/5 border-white/10 text-[#e9d5ff]/80'}">${v}</button>
-      `).join('');
-
-      const nickInput = document.getElementById('welcome-nick');
-      nickInput.value = state.nickname || '';
-      document.getElementById('welcome-nick-count').textContent = `${nickInput.value.length}/22`;
-      nickInput.oninput = () => {
-        document.getElementById('welcome-nick-count').textContent = `${nickInput.value.length}/22`;
-      };
-    }
-
-    function pickWelcomeAvatar(av) { state.avatar = av; renderWelcome(); playChime(620, 0.06); }
-    function pickWelcomeVibe(v) { state.vibe = v; renderWelcome(); playChime(680, 0.06); }
-
-    function enterAppFromWelcome() {
-      const raw = document.getElementById('welcome-nick').value.trim();
-      const nick = raw.length >= 2 ? raw : 'Звёздный_Лис';
-      state.nickname = nick.slice(0, 22);
-      state.welcomed = true;
+    function enterAura() {
+      state.entered = true;
       saveState();
-      renderWelcome();
-      syncAll();
-      burstConfetti(26);
-      playChime(880, 0.14, 'triangle');
-      showToast(`Добро пожаловать, ${state.nickname}!`);
+      document.getElementById('welcome-screen').classList.add('hidden');
+      beep(880, 0.14, 'triangle');
+      confetti(22);
+      toast('Добро пожаловать в ауру');
     }
 
-    // Navigation
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+      document.getElementById('sound-chip').textContent = state.sound ? '🔊' : '🔇';
+      toast(state.sound ? 'Звук включён' : 'Звук выключен');
+    }
+
     function switchTab(tab) {
-      stopCatchGame(false);
-      stopRhythmGame(false);
+      stopAllGames();
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        const active = btn.dataset.nav === tab;
-        btn.classList.toggle('bg-white/15', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('text-[#c084fc]', !active);
-      });
-      if (tab === 'social') renderSocial();
-      if (tab === 'twin') renderTwinQuiz();
-      if (tab === 'profile') renderProfile();
+      const isOracle = tab === 'oracle';
+      document.getElementById('nav-oracle').className = isOracle
+        ? 'py-2.5 rounded-2xl bg-white/15 text-white text-xs font-black flex items-center justify-center gap-1.5'
+        : 'py-2.5 rounded-2xl text-[#c084fc] text-xs font-bold flex items-center justify-center gap-1.5';
+      document.getElementById('nav-games').className = !isOracle
+        ? 'py-2.5 rounded-2xl bg-white/15 text-white text-xs font-black flex items-center justify-center gap-1.5'
+        : 'py-2.5 rounded-2xl text-[#c084fc] text-xs font-bold flex items-center justify-center gap-1.5';
+      if (!isOracle) initGame5();
     }
 
-    // Economy & Daily
-    function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
 
-    function claimDailyStreak() {
-      const t = todayStr();
-      if (state.lastDaily === t) {
-        showToast('Сундук на сегодня уже открыт');
+    function claimDailyPrediction(paid) {
+      const today = todayKey();
+      if (!paid && state.lastDayDate === today && state.dayPrediction) {
+        toast('Бесплатный прогноз на сегодня уже открыт');
         return;
       }
-      state.lastDaily = t;
-      state.streak = Math.min(30, state.streak + 1);
-      const gain = 20 + Math.min(20, state.streak * 2);
-      state.sparks += gain;
-      saveState();
-      syncAll();
-      burstConfetti(18);
-      playChime(920, 0.12, 'triangle');
-      showToast(`+${gain} ✨ за серию ${state.streak} дн.`);
-    }
-
-    function claimSecretBoost() {
-      const t = todayStr();
-      if (state.lastBoost === t) {
-        showToast('Буст уже активирован сегодня');
-        return;
+      if (paid) {
+        if (state.sparks < 10) {
+          toast('Нужно 10 ⭐ — заработай в играх');
+          return;
+        }
+        state.sparks -= 10;
       }
-      state.lastBoost = t;
-      state.sparks += 15;
+      const next = DAY_PREDICTIONS[Math.floor(Math.random() * DAY_PREDICTIONS.length)];
+      state.dayPrediction = next;
+      state.lastDayDate = today;
+      pushHistory(next.emoji, 'Прогноз на день');
       saveState();
-      syncAll();
-      playChime(780, 0.1);
-      showToast('Секретный буст: +15 ✨');
+      syncUI();
+      beep(820, 0.12, 'triangle');
+      toast(paid ? 'Прогноз обновлён (-10 ⭐)' : 'Прогноз на день открыт');
     }
 
-    // Tarot & 2027 Oracle
-    function flipTarotCard() {
+    function flipTarot() {
       state.cardFlipped = !state.cardFlipped;
       saveState();
-      renderTarot();
-      playChime(580, 0.08);
+      renderOracle();
+      beep(620, 0.08);
     }
 
-    function drawTarotReading() {
+    function drawTarot() {
       if (state.sparks < 15) {
-        showToast('Нужно 15 ✨ — заработай их в играх');
+        toast('Нужно 15 ⭐ для расклада');
         return;
       }
       state.sparks -= 15;
-      const pool = TAROT_CARDS.filter(c => c.title !== state.currentCard?.title);
-      const card = pool[Math.floor(Math.random() * pool.length)] || TAROT_CARDS[0];
+      const pool = TAROT_DECK.filter(c => c.title !== state.currentCard?.title);
+      const card = pool[Math.floor(Math.random() * pool.length)] || TAROT_DECK[0];
       state.currentCard = card;
       state.cardFlipped = true;
-      state.readingsCount += 1;
-      state.history.unshift({
-        emoji: card.emoji,
-        title: card.title,
-        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-      });
-      state.history = state.history.slice(0, 12);
-      unlockBadge('first_card');
+      pushHistory(card.emoji, card.title);
       saveState();
-      syncAll();
-      burstConfetti(16);
-      playChime(860, 0.14, 'triangle');
-      showToast(`Выпала карта: ${card.title}`);
+      syncUI();
+      confetti(18);
+      beep(900, 0.14, 'triangle');
+      toast(`Карта: ${card.title}`);
     }
 
-    function unlock2027Prophecy() {
+    function unlock2027() {
       if (state.sparks < 30) {
-        showToast('Для оракула 2027 нужно 30 ✨');
+        toast('Для 2027 нужно 30 ⭐');
         return;
       }
       state.sparks -= 30;
-      const next = ORACLE_2027[Math.floor(Math.random() * ORACLE_2027.length)];
-      state.prophecy2027 = next;
+      state.prophecy2027 = PROPHECIES_2027[Math.floor(Math.random() * PROPHECIES_2027.length)];
+      pushHistory('👑', 'Пророчество 2027');
       saveState();
-      syncAll();
-      burstConfetti(28);
-      playChime(980, 0.18, 'triangle');
-      showToast('Главное предсказание 2027 открыто!');
+      syncUI();
+      confetti(28);
+      beep(980, 0.18, 'triangle');
+      toast('Главное предсказание 2027 открыто!');
     }
 
-    function renderTarot() {
-      const el = document.getElementById('tarot-3d');
-      el.classList.toggle('is-flipped', !!state.cardFlipped);
-      const c = state.currentCard || TAROT_CARDS[0];
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      ta.remove();
+      toast('Текст скопирован');
+    }
+
+    function copyOracleText() {
+      const c = state.currentCard || TAROT_DECK[0];
+      copyToClipboard(`АУРА & БЛЁСТКИ • ${c.emoji} ${c.title}: ${c.text}`);
+    }
+
+    function share2027() {
+      const text = state.prophecy2027
+        ? `АУРА & БЛЁСТКИ • 2027: ${state.prophecy2027}`
+        : 'АУРА & БЛЁСТКИ • Открой своё предсказание на 2027 год!';
+      if (navigator.share) {
+        navigator.share({ title: 'АУРА & БЛЁСТКИ', text }).catch(() => copyToClipboard(text));
+      } else {
+        copyToClipboard(text);
+      }
+    }
+
+    function pushHistory(emoji, title) {
+      state.history.unshift({
+        emoji,
+        title,
+        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      });
+      state.history = state.history.slice(0, 10);
+    }
+
+    function renderOracle() {
+      const dp = state.dayPrediction;
+      document.getElementById('day-emoji').textContent = dp ? dp.emoji : '🍸';
+      document.getElementById('day-prediction-box').textContent = dp
+        ? dp.text
+        : 'Нажми «Получить», чтобы открыть бесплатный прогноз на сегодня.';
+
+      const btnFree = document.getElementById('btn-day-free');
+      btnFree.textContent = state.lastDayDate === todayKey() && dp ? 'Открыто сегодня' : 'Получить (бесплатно)';
+
+      document.getElementById('tarot-3d').classList.toggle('is-flipped', !!state.cardFlipped);
+      const c = state.currentCard || TAROT_DECK[0];
       document.getElementById('tarot-arcana').textContent = c.arcana;
       document.getElementById('tarot-emoji').textContent = c.emoji;
       document.getElementById('tarot-title').textContent = c.title;
       document.getElementById('tarot-text').textContent = c.text;
-      document.getElementById('tarot-advice').textContent = c.advice;
+      document.getElementById('tarot-tip').textContent = c.tip;
 
       document.getElementById('oracle-2027-box').textContent =
-        state.prophecy2027 || 'Нажми кнопку ниже, чтобы открыть главный прогноз на 2027 год (30 искр).';
+        state.prophecy2027 || 'Открой главный расклад на 2027 год за 30 искр — узнай, какой сюжет ждёт твою орбиту.';
 
-      document.getElementById('history-badge').textContent = `${state.history.length}`;
+      document.getElementById('history-count').textContent = `${state.history.length}`;
       document.getElementById('history-list').innerHTML = state.history.length
         ? state.history.map(h => `
             <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs">
@@ -1031,547 +759,262 @@
               <span class="text-[10px] text-[#c084fc]">${h.time}</span>
             </div>
           `).join('')
-        : '<div class="text-[11px] text-[#d8b4fe]/60 text-center py-2">История пока пуста</div>';
+        : '<div class="text-[11px] text-[#d8b4fe]/60 text-center py-2">Пока пусто</div>';
     }
 
-    // Games switcher
-    function selectGame(mode) {
-      stopCatchGame(false);
-      stopRhythmGame(false);
-      const isCatch = mode === 'catch';
-      document.getElementById('panel-game-catch').classList.toggle('hidden', !isCatch);
-      document.getElementById('panel-game-rhythm').classList.toggle('hidden', isCatch);
-      document.getElementById('sub-game-catch').className = isCatch
-        ? 'py-3 rounded-2xl shimmer-btn text-xs font-black text-white'
-        : 'py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-[#e9d5ff]';
-      document.getElementById('sub-game-rhythm').className = !isCatch
-        ? 'py-3 rounded-2xl shimmer-btn text-xs font-black text-white'
-        : 'py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-[#e9d5ff]';
+    // 5 MINI-GAMES
+    let g1Timer = null, g1Clock = null, g1Active = false, g1Time = 18, g1Pts = 0, g1Combo = 0;
+    let g2Timer = null, g2Clock = null, g2Active = false, g2Time = 18, g2Pts = 0, g2Caught = 0;
+    let g3Raf = null, g3Active = false, g3Pos = 4, g3Dir = 1, g3Round = 0, g3Pts = 0;
+    let g5Open = [], g5Matched = 0, g5Moves = 0, g5Lock = false;
+
+    function pickGame(num) {
+      stopAllGames();
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`game-${num}`).classList.remove('hidden');
+      document.querySelectorAll('.g-pill').forEach(btn => {
+        const active = Number(btn.dataset.g) === num;
+        btn.className = active
+          ? 'g-pill px-3 py-2 rounded-2xl text-[11px] font-black whitespace-nowrap neon-btn text-white'
+          : 'g-pill px-3 py-2 rounded-2xl text-[11px] font-bold whitespace-nowrap bg-white/10 text-[#e9d5ff]';
+      });
+      if (num === 5) initGame5();
     }
 
-    // GAME 1: Успей схватить
-    let catchSpawn = null, catchClock = null, catchActive = false;
-    let catchTime = 20, catchEarned = 0, catchCombo = 0;
+    function stopAllGames() {
+      g1Active = false; clearInterval(g1Timer); clearInterval(g1Clock);
+      g2Active = false; clearInterval(g2Timer); clearInterval(g2Clock);
+      g3Active = false; cancelAnimationFrame(g3Raf);
+      document.getElementById('g1-arena').querySelectorAll('.t1').forEach(n => n.remove());
+      document.getElementById('g2-arena').querySelectorAll('.t2').forEach(n => n.remove());
+      document.getElementById('g1-overlay').classList.remove('hidden');
+      document.getElementById('g2-overlay').classList.remove('hidden');
+    }
 
-    function startCatchGame() {
-      stopCatchGame(false);
-      catchActive = true;
-      catchTime = 20;
-      catchEarned = 0;
-      catchCombo = 0;
-      document.getElementById('catch-overlay').classList.add('hidden');
-      document.getElementById('catch-time').textContent = catchTime;
-      document.getElementById('catch-earned').textContent = '0';
-      document.getElementById('catch-combo').textContent = 'x1';
+    // Game 1: Успей схватить за писю
+    function startGame1() {
+      stopAllGames();
+      g1Active = true; g1Time = 18; g1Pts = 0; g1Combo = 0;
+      document.getElementById('g1-overlay').classList.add('hidden');
+      document.getElementById('g1-time').textContent = g1Time;
+      document.getElementById('g1-pts').textContent = '0';
+      document.getElementById('g1-combo').textContent = 'x1';
 
-      const arena = document.getElementById('catch-arena');
-      arena.querySelectorAll('.catch-target').forEach(n => n.remove());
-
-      catchSpawn = setInterval(() => {
-        if (!catchActive) return;
-        const isTrap = Math.random() < 0.22;
-        const icons = ['🍑', '💋', '👑', '🍸'];
+      const arena = document.getElementById('g1-arena');
+      g1Timer = setInterval(() => {
+        if (!g1Active) return;
+        const trap = Math.random() < 0.22;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'catch-target absolute w-12 h-12 rounded-2xl liquid-glass flex items-center justify-center text-2xl transition-transform active:scale-75';
-        btn.textContent = isTrap ? '🧊' : icons[Math.floor(Math.random() * icons.length)];
-        btn.style.left = `${10 + Math.random() * 76}%`;
-        btn.style.top = `${12 + Math.random() * 72}%`;
-
+        btn.className = 't1 absolute w-12 h-12 rounded-2xl liquid-glass-hot flex items-center justify-center text-2xl transition-transform active:scale-75';
+        btn.textContent = trap ? '🧊' : (Math.random() < 0.72 ? '🍆' : '👑');
+        btn.style.left = `${8 + Math.random() * 76}%`;
+        btn.style.top = `${10 + Math.random() * 72}%`;
         btn.onclick = () => {
-          if (!catchActive) return;
+          if (!g1Active) return;
           btn.remove();
-          if (isTrap) {
-            catchCombo = 0;
-            playChime(170, 0.14, 'sawtooth');
-            showToast('Холодок! Серия сброшена');
+          if (trap) {
+            g1Combo = 0;
+            beep(180, 0.14, 'sawtooth');
+            toast('Холодок! Комбо сброшено');
           } else {
-            catchCombo += 1;
-            const mult = catchCombo >= 6 ? 3 : catchCombo >= 3 ? 2 : 1;
-            const pts = 3 * mult;
-            catchEarned += pts;
-            state.sparks += pts;
-            playChime(700 + mult * 90, 0.07);
+            g1Combo += 1;
+            const mult = g1Combo >= 6 ? 3 : g1Combo >= 3 ? 2 : 1;
+            const gain = 3 * mult;
+            g1Pts += gain;
+            state.sparks += gain;
+            beep(720 + mult * 80, 0.07);
+            syncUI();
           }
-          document.getElementById('catch-combo').textContent = `x${catchCombo >= 6 ? 3 : catchCombo >= 3 ? 2 : 1}`;
-          document.getElementById('catch-earned').textContent = catchEarned;
-          syncAll();
+          document.getElementById('g1-combo').textContent = `x${g1Combo >= 6 ? 3 : g1Combo >= 3 ? 2 : 1}`;
+          document.getElementById('g1-pts').textContent = g1Pts;
         };
-
         arena.appendChild(btn);
-        setTimeout(() => { if (btn.parentNode) btn.remove(); }, 1150);
-      }, 520);
+        setTimeout(() => { if (btn.parentNode) btn.remove(); }, 1050);
+      }, 480);
 
-      catchClock = setInterval(() => {
-        catchTime -= 1;
-        document.getElementById('catch-time').textContent = catchTime;
-        if (catchTime <= 0) stopCatchGame(true);
+      g1Clock = setInterval(() => {
+        g1Time -= 1;
+        document.getElementById('g1-time').textContent = g1Time;
+        if (g1Time <= 0) {
+          stopAllGames();
+          if (g1Pts > state.best1) state.best1 = g1Pts;
+          saveState(); syncUI();
+          toast(`Раунд окончен: +${g1Pts} ⭐`);
+        }
       }, 1000);
     }
 
-    function stopCatchGame(finish) {
-      catchActive = false;
-      clearInterval(catchSpawn);
-      clearInterval(catchClock);
-      document.getElementById('catch-arena').querySelectorAll('.catch-target').forEach(n => n.remove());
-      document.getElementById('catch-overlay').classList.remove('hidden');
-      if (finish) {
-        state.gamesCount += 1;
-        if (catchEarned > state.bestCatch) state.bestCatch = catchEarned;
-        unlockBadge('gamer');
-        saveState();
-        syncAll();
-        showToast(`Раунд завершён: +${catchEarned} ✨`);
-      }
-    }
+    // Game 2: Ловец блёсток
+    function startGame2() {
+      stopAllGames();
+      g2Active = true; g2Time = 18; g2Pts = 0; g2Caught = 0;
+      document.getElementById('g2-overlay').classList.add('hidden');
+      document.getElementById('g2-time').textContent = g2Time;
+      document.getElementById('g2-pts').textContent = '0';
+      document.getElementById('g2-caught').textContent = '0';
 
-    // GAME 2: Неоновый ритм
-    let rhythmRaf = null, rhythmClock = null, rhythmActive = false;
-    let rhythmTime = 22, rhythmEarned = 0, rhythmStreak = 0, ringScale = 1.85;
+      const arena = document.getElementById('g2-arena');
+      g2Timer = setInterval(() => {
+        if (!g2Active) return;
+        const dud = Math.random() < 0.25;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 't2 absolute w-11 h-11 rounded-2xl liquid-glass flex items-center justify-center text-xl';
+        btn.textContent = dud ? '🪨' : ['✨', '💎', '👑'][Math.floor(Math.random() * 3)];
+        btn.style.left = `${8 + Math.random() * 78}%`;
+        btn.style.top = '-44px';
+        btn.style.transition = 'top 1.75s linear';
+        btn.onclick = () => {
+          if (!g2Active) return;
+          btn.remove();
+          if (dud) {
+            beep(210, 0.12, 'sawtooth');
+            toast('Пустышка!');
+          } else {
+            g2Caught += 1;
+            g2Pts += 4;
+            state.sparks += 4;
+            beep(840, 0.07);
+            syncUI();
+          }
+          document.getElementById('g2-caught').textContent = g2Caught;
+          document.getElementById('g2-pts').textContent = g2Pts;
+        };
+        arena.appendChild(btn);
+        requestAnimationFrame(() => { btn.style.top = '296px'; });
+        setTimeout(() => { if (btn.parentNode) btn.remove(); }, 1820);
+      }, 540);
 
-    function startRhythmGame() {
-      stopRhythmGame(false);
-      rhythmActive = true;
-      rhythmTime = 22;
-      rhythmEarned = 0;
-      rhythmStreak = 0;
-      ringScale = 1.85;
-      document.getElementById('rhythm-overlay').classList.add('hidden');
-      document.getElementById('rhythm-time').textContent = rhythmTime;
-      document.getElementById('rhythm-earned').textContent = '0';
-      document.getElementById('rhythm-streak').textContent = '0';
-      document.getElementById('rhythm-verdict').textContent = '';
-
-      function tick() {
-        if (!rhythmActive) return;
-        ringScale -= 0.026;
-        if (ringScale < 0.72) ringScale = 1.85;
-        const ring = document.getElementById('rhythm-ring');
-        ring.style.transform = `scale(${ringScale.toFixed(2)})`;
-        ring.style.borderColor = (ringScale >= 0.92 && ringScale <= 1.24) ? '#34d399' : '#c084fc';
-        rhythmRaf = requestAnimationFrame(tick);
-      }
-      rhythmRaf = requestAnimationFrame(tick);
-
-      rhythmClock = setInterval(() => {
-        rhythmTime -= 1;
-        document.getElementById('rhythm-time').textContent = rhythmTime;
-        if (rhythmTime <= 0) stopRhythmGame(true);
+      g2Clock = setInterval(() => {
+        g2Time -= 1;
+        document.getElementById('g2-time').textContent = g2Time;
+        if (g2Time <= 0) {
+          stopAllGames();
+          if (g2Pts > state.best2) state.best2 = g2Pts;
+          saveState(); syncUI();
+          toast(`Поймано блёсток: +${g2Pts} ⭐`);
+        }
       }, 1000);
     }
 
-    function hitRhythmOrb() {
-      if (!rhythmActive) return;
-      const diff = Math.abs(ringScale - 1.06);
-      let gain = 1;
-      let label = 'Мимо ритма +1 ✨';
-      if (diff <= 0.14) {
-        rhythmStreak += 1;
-        gain = 8;
-        label = 'ИДЕАЛЬНО! +8 ✨';
-        playChime(960, 0.09, 'triangle');
-      } else if (diff <= 0.34) {
-        rhythmStreak += 1;
-        gain = 4;
-        label = 'В такт! +4 ✨';
-        playChime(740, 0.07);
-      } else {
-        rhythmStreak = 0;
-        playChime(240, 0.09, 'sawtooth');
+    // Game 3: Синхронный пульс
+    function startGame3() {
+      stopAllGames();
+      g3Active = true; g3Round = 0; g3Pts = 0; g3Pos = 4; g3Dir = 1;
+      document.getElementById('g3-round').textContent = '0';
+      document.getElementById('g3-pts').textContent = '0';
+      document.getElementById('g3-status').textContent = 'Лови зелёную зону!';
+      function step() {
+        if (!g3Active) return;
+        g3Pos += g3Dir * 2.2;
+        if (g3Pos >= 92) { g3Pos = 92; g3Dir = -1; }
+        if (g3Pos <= 2) { g3Pos = 2; g3Dir = 1; }
+        document.getElementById('g3-marker').style.left = `${g3Pos}%`;
+        g3Raf = requestAnimationFrame(step);
       }
-      rhythmEarned += gain;
+      g3Raf = requestAnimationFrame(step);
+    }
+
+    function hitGame3() {
+      if (!g3Active) { startGame3(); return; }
+      g3Round += 1;
+      const inZone = g3Pos >= 36 && g3Pos <= 61;
+      const gain = inZone ? 10 : 2;
+      g3Pts += gain;
       state.sparks += gain;
-      ringScale = 1.85;
-      document.getElementById('rhythm-verdict').textContent = label;
-      document.getElementById('rhythm-streak').textContent = rhythmStreak;
-      document.getElementById('rhythm-earned').textContent = rhythmEarned;
-      syncAll();
-    }
-
-    function stopRhythmGame(finish) {
-      rhythmActive = false;
-      cancelAnimationFrame(rhythmRaf);
-      clearInterval(rhythmClock);
-      document.getElementById('rhythm-overlay').classList.remove('hidden');
-      if (finish) {
-        state.gamesCount += 1;
-        if (rhythmEarned > state.bestRhythm) state.bestRhythm = rhythmEarned;
-        unlockBadge('gamer');
+      beep(inZone ? 960 : 340, 0.1, 'triangle');
+      document.getElementById('g3-round').textContent = g3Round;
+      document.getElementById('g3-pts').textContent = g3Pts;
+      document.getElementById('g3-status').textContent = inZone ? 'Точный пульс! +10 ⭐' : 'Рядом! +2 ⭐';
+      syncUI();
+      if (g3Round >= 5) {
+        g3Active = false;
+        cancelAnimationFrame(g3Raf);
         saveState();
-        syncAll();
-        showToast(`Ритм завершён: +${rhythmEarned} ✨`);
+        toast(`Сет завершён: +${g3Pts} ⭐`);
       }
     }
 
-    // Twin Finder Quiz
-    let twinStep = 0;
-    let twinVotes = [];
-
-    function renderTwinQuiz() {
-      const quizBox = document.getElementById('twin-quiz-box');
-      const resBox = document.getElementById('twin-result-box');
-
-      if (state.twinId && twinStep >= TWIN_QUESTIONS.length) {
-        quizBox.classList.add('hidden');
-        resBox.classList.remove('hidden');
-        resBox.classList.add('flex');
-        const peer = state.roster.find(p => p.id === state.twinId) || state.roster[0];
-        document.getElementById('twin-avatar').textContent = peer.avatar;
-        document.getElementById('twin-name').textContent = peer.name;
-        document.getElementById('twin-archetype').textContent = peer.role;
-        document.getElementById('twin-match').textContent = `${state.twinMatch || 94}%`;
-        document.getElementById('twin-roast').textContent = peer.roast;
-        document.getElementById('twin-step-label').textContent = 'Готово';
+    // Game 4: Рулетка крашей
+    function spinGame4() {
+      if (state.sparks < 10) {
+        toast('Нужно 10 ⭐ для спина');
         return;
       }
-
-      resBox.classList.add('hidden');
-      resBox.classList.remove('flex');
-      quizBox.classList.remove('hidden');
-      const q = TWIN_QUESTIONS[twinStep] || TWIN_QUESTIONS[0];
-      document.getElementById('twin-step-label').textContent = `${twinStep + 1}/${TWIN_QUESTIONS.length}`;
-      quizBox.innerHTML = `
-        <div class="text-sm font-black text-white">${q.q}</div>
-        <div class="flex flex-col gap-2">
-          ${q.opts.map(o => `
-            <button onclick="answerTwin(${o.v})" class="w-full text-left px-4 py-3 rounded-2xl bg-white/10 border border-white/15 text-xs font-bold text-white hover:bg-white/15 transition">
-              ${o.label}
-            </button>
-          `).join('')}
-        </div>
-      `;
+      state.sparks -= 10;
+      const mults = [0, 0.5, 1, 1.5, 2, 3, 4];
+      const m = mults[Math.floor(Math.random() * mults.length)];
+      const win = Math.round(10 * m);
+      state.sparks += win;
+      document.getElementById('g4-mult').textContent = `x${m}`;
+      document.getElementById('g4-msg').textContent = m === 0 ? 'Краш! Повезёт в следующем спине.' : `Выплата: +${win} ⭐`;
+      saveState(); syncUI();
+      beep(m >= 2 ? 980 : 320, 0.14, 'triangle');
+      if (m >= 2) confetti(18);
     }
 
-    function answerTwin(v) {
-      twinVotes.push(v);
-      twinStep += 1;
-      playChime(650 + v * 90, 0.07);
-      if (twinStep >= TWIN_QUESTIONS.length) {
-        const sum = twinVotes.reduce((a, b) => a + b, 0);
-        const peer = state.roster[sum % state.roster.length];
-        state.twinId = peer.id;
-        state.twinMatch = 89 + (sum % 10);
-        state.sparks += 10;
-        unlockBadge('twin_found');
-        saveState();
-        syncAll();
-        burstConfetti(20);
-        showToast(`Двойник найден: ${peer.name} (+10 ✨)`);
-      }
-      renderTwinQuiz();
-    }
-
-    function resetTwinQuiz() {
-      twinStep = 0;
-      twinVotes = [];
-      state.twinId = null;
-      saveState();
-      renderTwinQuiz();
-    }
-
-    function openTwinDM() {
-      if (!state.twinId) return;
-      switchTab('social');
-      selectSocialMode('chats');
-      openDMRoom(state.twinId);
-    }
-
-    // Social: Empty-start DMs + Newcomer-only Leaderboard
-    function selectSocialMode(mode) {
-      const isChats = mode === 'chats';
-      document.getElementById('social-chats-view').classList.toggle('hidden', !isChats);
-      document.getElementById('social-rating-view').classList.toggle('hidden', isChats);
-      document.getElementById('sub-social-chats').className = isChats
-        ? 'py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white'
-        : 'py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-[#e9d5ff]';
-      document.getElementById('sub-social-rating').className = !isChats
-        ? 'py-2.5 rounded-2xl shimmer-btn text-xs font-black text-white'
-        : 'py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-black text-[#e9d5ff]';
-      if (!isChats) renderRating();
-    }
-
-    function shuffleNewcomers() {
-      state.roster = makeNewcomers(Math.floor(Math.random() * 9) + 1);
-      state.twinId = null;
-      saveState();
-      renderSocial();
-      showToast('Список новых игроков обновлён');
-    }
-
-    function renderSocial() {
-      document.getElementById('dm-roster-box').classList.remove('hidden');
-      document.getElementById('dm-room').classList.add('hidden');
-
-      const startedIds = Object.keys(state.threads).filter(id => Array.isArray(state.threads[id]) && state.threads[id].length > 0);
-      const activeBox = document.getElementById('dm-active-threads');
-      activeBox.innerHTML = startedIds.length
-        ? startedIds.map(id => {
-            const p = state.roster.find(x => x.id === id);
-            if (!p) return '';
-            const last = state.threads[id][state.threads[id].length - 1];
-            return `
-              <button onclick="openDMRoom('${p.id}')" class="w-full text-left liquid-glass-rose rounded-2xl p-3 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="text-xl">${p.avatar}</span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-black text-white truncate">${p.name}</div>
-                    <div class="text-[11px] text-[#f5d0fe] truncate">${last.text}</div>
-                  </div>
-                </div>
-                <span class="text-[10px] font-black text-white/80">Открыть</span>
-              </button>
-            `;
-          }).join('')
-        : '';
-
-      document.getElementById('dm-newcomers-list').innerHTML = state.roster.map(p => `
-        <button onclick="openDMRoom('${p.id}')" class="w-full text-left liquid-glass rounded-2xl p-3 flex items-center justify-between gap-2 hover:bg-white/10">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xl">${p.avatar}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-black text-white truncate">${p.name} ${state.twinId === p.id ? '🪞' : ''}</div>
-              <div class="text-[10px] text-[#c084fc] truncate">${p.role} • ${p.joinedLabel}</div>
-            </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-xl bg-white/10 text-[10px] font-black text-white shrink-0">Написать</span>
-        </button>
-      `).join('');
-
-      renderRating();
-    }
-
-    function openDMRoom(peerId) {
-      const p = state.roster.find(x => x.id === peerId);
-      if (!p) return;
-      state.activeThreadId = peerId;
-      if (!Array.isArray(state.threads[peerId])) state.threads[peerId] = [];
-      saveState();
-
-      document.getElementById('dm-roster-box').classList.add('hidden');
-      document.getElementById('dm-room').classList.remove('hidden');
-      document.getElementById('dm-room-avatar').textContent = p.avatar;
-      document.getElementById('dm-room-name').textContent = p.name;
-      document.getElementById('dm-room-meta').textContent = `${p.role} • ${p.joinedLabel}`;
-      renderDMMessages();
-    }
-
-    function closeDMRoom() {
-      state.activeThreadId = null;
-      saveState();
-      renderSocial();
-    }
-
-    function renderDMMessages() {
-      const id = state.activeThreadId;
-      const msgs = state.threads[id] || [];
-      const box = document.getElementById('dm-messages');
-      box.innerHTML = msgs.length
-        ? msgs.map(m => `
-            <div class="flex flex-col ${m.from === 'me' ? 'items-end' : 'items-start'}">
-              <div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-xs ${m.from === 'me' ? 'shimmer-btn text-white' : 'bg-white/10 text-[#f5ecff]'}">${m.text}</div>
-              <span class="text-[9px] text-[#d8b4fe]/60 mt-0.5 px-1">${m.time}</span>
-            </div>
-          `).join('')
-        : '<div class="text-[11px] text-[#d8b4fe]/60 text-center my-auto">Начни переписку первым</div>';
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function sendDM(e) {
-      e.preventDefault();
-      const input = document.getElementById('dm-input');
-      const text = input.value.trim();
-      const id = state.activeThreadId;
-      if (!text || !id) return;
-      state.threads[id].push({
-        from: 'me',
-        text,
-        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-      });
-      input.value = '';
-      unlockBadge('chatter');
-      saveState();
-      playChime(760, 0.06);
-      renderDMMessages();
-    }
-
-    function giftSparksInRoom() {
-      const id = state.activeThreadId;
-      if (!id || state.sparks < 5) {
-        showToast('Недостаточно искр для подарка');
-        return;
-      }
-      state.sparks -= 5;
-      const peer = state.roster.find(x => x.id === id);
-      if (peer) peer.sparks += 5;
-      state.threads[id].push({
-        from: 'me',
-        text: '🎁 Отправил 5 ✨ за красивый вайб',
-        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-      });
-      saveState();
-      syncAll();
-      renderDMMessages();
-      showToast('Подарено 5 ✨');
-    }
-
-    function clearCurrentThread() {
-      const id = state.activeThreadId;
-      if (!id) return;
-      delete state.threads[id];
-      saveState();
-      closeDMRoom();
-      showToast('Диалог удалён');
-    }
-
-    function renderRating() {
-      const rows = [
-        { name: state.nickname || 'Гость', avatar: state.avatar, sparks: state.sparks, sub: 'ты • новый игрок', me: true },
-        ...state.roster.map(p => ({ name: p.name, avatar: p.avatar, sparks: p.sparks, sub: p.joinedLabel, me: false }))
-      ].sort((a, b) => b.sparks - a.sparks);
-
-      const pos = rows.findIndex(r => r.me) + 1;
-      document.getElementById('rating-pos').textContent = `#${pos}`;
-
-      const medals = ['🥇', '🥈', '🥉'];
-      document.getElementById('rating-list').innerHTML = rows.map((r, i) => `
-        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl ${r.me ? 'liquid-glass-rose' : 'liquid-glass'}">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xs font-black w-6 text-center">${medals[i] || `#${i + 1}`}</span>
-            <span class="text-lg">${r.avatar}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-black text-white truncate">${r.name}</div>
-              <div class="text-[10px] text-[#c084fc] truncate">${r.sub}</div>
-            </div>
-          </div>
-          <span class="text-xs font-black text-[#ff80b3]">${r.sparks} ✨</span>
-        </div>
+    // Game 5: Магнит харизмы
+    function initGame5() {
+      const syms = ['🍑', '💋', '👑', '🍸'];
+      const deck = [...syms, ...syms].sort(() => Math.random() - 0.5);
+      g5Open = []; g5Matched = 0; g5Moves = 0; g5Lock = false;
+      document.getElementById('g5-moves').textContent = '0';
+      document.getElementById('g5-pairs').textContent = '0';
+      const grid = document.getElementById('g5-grid');
+      grid.innerHTML = deck.map((sym, i) => `
+        <button data-i="${i}" data-sym="${sym}" onclick="flipG5(this)"
+          class="g5-card h-16 rounded-2xl liquid-glass text-2xl flex items-center justify-center transition">✦</button>
       `).join('');
     }
 
-    // Profile
-    function renderProfile() {
-      document.getElementById('profile-avatar').textContent = state.avatar;
-      document.getElementById('profile-nick').textContent = state.nickname || 'Гость';
-      document.getElementById('profile-vibe').textContent = state.vibe;
-      document.getElementById('profile-nick-input').value = state.nickname || '';
-      document.getElementById('stat-sparks').textContent = state.sparks;
-      document.getElementById('stat-readings').textContent = state.readingsCount;
-      document.getElementById('stat-games').textContent = state.gamesCount;
-      document.getElementById('btn-sound-toggle').textContent = state.sound ? 'ВКЛ' : 'ВЫКЛ';
-
-      document.getElementById('badges-grid').innerHTML = BADGES.map(b => {
-        const ok = state.badges.includes(b.id);
-        return `
-          <div class="p-3 rounded-2xl border ${ok ? 'liquid-glass-rose' : 'bg-white/5 border-white/10 opacity-50'}">
-            <div class="text-xs font-black text-white">${ok ? '🏅' : '🔒'} ${b.name}</div>
-            <div class="text-[10px] text-[#e9d5ff]/80 mt-0.5">${b.desc}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateNicknameFromProfile() {
-      const val = document.getElementById('profile-nick-input').value.trim();
-      if (val.length < 2) {
-        showToast('Ник должен быть от 2 символов');
-        return;
+    function flipG5(btn) {
+      if (g5Lock || btn.dataset.done === '1' || g5Open.includes(btn)) return;
+      btn.textContent = btn.dataset.sym;
+      btn.classList.add('liquid-glass-hot');
+      g5Open.push(btn);
+      beep(680, 0.06);
+      if (g5Open.length === 2) {
+        g5Moves += 1;
+        document.getElementById('g5-moves').textContent = g5Moves;
+        const [a, b] = g5Open;
+        if (a.dataset.sym === b.dataset.sym) {
+          a.dataset.done = b.dataset.done = '1';
+          g5Matched += 1;
+          state.sparks += 6;
+          document.getElementById('g5-pairs').textContent = g5Matched;
+          g5Open = [];
+          saveState(); syncUI();
+          beep(920, 0.1);
+          if (g5Matched === 4) {
+            confetti(22);
+            toast('Все пары собраны! +24 ⭐');
+          }
+        } else {
+          g5Lock = true;
+          setTimeout(() => {
+            a.textContent = b.textContent = '✦';
+            a.classList.remove('liquid-glass-hot');
+            b.classList.remove('liquid-glass-hot');
+            g5Open = [];
+            g5Lock = false;
+          }, 550);
+        }
       }
-      state.nickname = val.slice(0, 22);
-      saveState();
-      syncAll();
-      showToast('Ник обновлён');
     }
 
-    function toggleSound() {
-      state.sound = !state.sound;
-      saveState();
-      renderProfile();
+    function syncUI() {
+      document.getElementById('sparks-balance').textContent = state.sparks;
+      document.getElementById('sound-chip').textContent = state.sound ? '🔊' : '🔇';
+      document.getElementById('g1-best').textContent = state.best1;
+      document.getElementById('g2-best').textContent = state.best2;
+      renderOracle();
     }
 
-    // Share & Vibe Modals
-    let currentShareText = '';
-    function openShareModal(kind) {
-      const c = state.currentCard || TAROT_CARDS[0];
-      const text = kind === '2027'
-        ? `АУРА & БЛЁСТКИ • 2027 (${state.nickname}): ${state.prophecy2027 || 'Главный прогноз ещё ждёт открытия.'}`
-        : `АУРА & БЛЁСТКИ (${state.nickname}): ${c.emoji} ${c.title} — ${c.text}`;
-      currentShareText = text;
-      document.getElementById('share-text-box').textContent = text;
-
-      const canvas = document.getElementById('share-canvas');
-      const ctx = canvas.getContext('2d');
-      const g = ctx.createLinearGradient(0, 0, 320, 190);
-      g.addColorStop(0, '#2a1057');
-      g.addColorStop(1, '#ff2e7e');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 320, 190);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 16px Inter, sans-serif';
-      ctx.fillText('АУРА & БЛЁСТКИ', 18, 34);
-      ctx.font = '700 12px Inter, sans-serif';
-      ctx.fillStyle = '#fde68a';
-      ctx.fillText(`${state.avatar} ${state.nickname || 'Гость'} • ${state.sparks} ✨`, 18, 56);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '600 12px Inter, sans-serif';
-      const words = text.split(' ');
-      let line = '', y = 92;
-      for (const w of words) {
-        const test = line + w + ' ';
-        if (ctx.measureText(test).width > 284) {
-          ctx.fillText(line, 18, y);
-          line = w + ' ';
-          y += 18;
-        } else line = test;
-      }
-      ctx.fillText(line, 18, y);
-
-      document.getElementById('share-modal').classList.remove('hidden');
+    if (state.entered) {
+      document.getElementById('welcome-screen').classList.add('hidden');
     }
-
-    function closeShareModal() { document.getElementById('share-modal').classList.add('hidden'); }
-
-    function copyShareText() {
-      const ta = document.createElement('textarea');
-      ta.value = currentShareText;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch {}
-      ta.remove();
-      showToast('Скопировано для сторис ✨');
-    }
-
-    function openVibeModal() {
-      const metrics = [
-        { label: 'Харизма', v: Math.min(99, 72 + (state.readingsCount * 4) % 25) },
-        { label: 'Реакция', v: Math.min(99, 68 + (state.gamesCount * 5) % 29) },
-        { label: 'Удача 2027', v: Math.min(99, 76 + (state.streak * 3) % 22) }
-      ];
-      document.getElementById('vibe-bars').innerHTML = metrics.map(m => `
-        <div class="flex flex-col gap-1">
-          <div class="flex justify-between font-bold"><span>${m.label}</span><span class="text-[#ff80b3]">${m.v}%</span></div>
-          <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#ff2e7e]" style="width:${m.v}%"></div></div>
-        </div>
-      `).join('');
-      document.getElementById('vibe-modal').classList.remove('hidden');
-    }
-
-    function closeVibeModal() { document.getElementById('vibe-modal').classList.add('hidden'); }
-
-    function syncAll() {
-      document.getElementById('header-avatar').textContent = state.avatar;
-      document.getElementById('header-nick').textContent = state.nickname || 'Гость';
-      document.getElementById('header-title').textContent = state.vibe;
-      document.getElementById('header-sparks').textContent = state.sparks;
-      document.getElementById('streak-label').textContent = `${state.streak} дн.`;
-      document.getElementById('badge-count-label').textContent = `${state.badges.length} значков`;
-      document.getElementById('catch-best').textContent = state.bestCatch;
-      document.getElementById('rhythm-best').textContent = state.bestRhythm;
-      renderTarot();
-      renderProfile();
-    }
-
-    renderWelcome();
-    syncAll();
+    syncUI();
   </script>
 </body>
 </html>
